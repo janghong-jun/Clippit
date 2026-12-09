@@ -1,10 +1,13 @@
 'use client';
 
 import { fetchCategoryById, useAppDispatch, useAppSelector } from '@clippit/store';
-import { CategoryLinkList } from '@/features/links/CategoryLinkList';
-import { Button, PageHeader } from '@clippit/ui';
-import Link from 'next/link';
 import { useEffect } from 'react';
+import { AppIconLink } from '@/components/AppIconLink/AppIconLink';
+import { IconBack, IconEdit, IconPlus, IconTrash } from '@/components/icons/Icons';
+import { ScreenHeader } from '@/components/ScreenHeader/ScreenHeader';
+import headerStyles from '@/components/ScreenHeader/ScreenHeader.module.scss';
+import { CategoryLinkList } from '@/features/links/CategoryLinkList';
+import page from '@/styles/page.module.scss';
 import styles from './categories.module.scss';
 
 type Props = {
@@ -22,43 +25,45 @@ export function CategoryDetail({ categoryId }: Props) {
 
   if (!category) {
     return (
-      <main id="main-content" className={styles.wrap} role="status">
+      <main id="main-content" className={page.page} role="status">
         불러오는 중…
       </main>
     );
   }
 
   return (
-    <main id="main-content" className={styles.wrap}>
-      <Link href="/" className={styles.navBack}>
-        ← 카테고리 목록
-      </Link>
-      <PageHeader
-        title={category.name}
-        description="이 카테고리에 저장된 유튜브 링크입니다."
-        action={
-          <span
-            className={styles.swatch}
-            style={{ backgroundColor: category.color, width: '1.25rem', height: '1.25rem' }}
-            aria-hidden
-          />
+    <main id="main-content" className={page.page}>
+      <ScreenHeader
+        title={
+          <span className={styles.titleWithDot}>
+            <span className={styles.titleDot} style={{ background: category.color }} aria-hidden />
+            {category.name}
+          </span>
+        }
+        leading={
+          <AppIconLink href="/categories" label="카테고리 목록으로">
+            <IconBack width={22} height={22} />
+          </AppIconLink>
+        }
+        actions={
+          <>
+            <AppIconLink href={`/category/${categoryId}/link/new`} label="링크 추가">
+              <IconPlus width={22} height={22} />
+            </AppIconLink>
+            <AppIconLink href={`/category/${categoryId}/edit`} label="카테고리 수정">
+              <IconEdit width={22} height={22} />
+            </AppIconLink>
+            <span className={headerStyles.dangerGap} aria-hidden />
+            <AppIconLink
+              href={`/category/${categoryId}/delete`}
+              label="카테고리 삭제"
+              variant="danger"
+            >
+              <IconTrash width={22} height={22} />
+            </AppIconLink>
+          </>
         }
       />
-      <div className={styles.detailActions}>
-        <Link href={`/category/${categoryId}/link/new`}>
-          <Button type="button">링크 추가</Button>
-        </Link>
-        <Link href={`/category/${categoryId}/edit`}>
-          <Button type="button" variant="secondary">
-            수정
-          </Button>
-        </Link>
-        <Link href={`/category/${categoryId}/delete`}>
-          <Button type="button" variant="danger">
-            삭제
-          </Button>
-        </Link>
-      </div>
       <CategoryLinkList categoryId={categoryId} />
     </main>
   );

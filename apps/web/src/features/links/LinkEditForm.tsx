@@ -7,10 +7,11 @@ import {
   useAppDispatch,
   useAppSelector,
 } from '@clippit/store';
-import { Button, Input, PageHeader } from '@clippit/ui';
+import { Button, Input } from '@clippit/ui';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useEffect, useState } from 'react';
-import { GuardedLink } from '@/components/GuardedLink/GuardedLink';
+import { GuardedIconBack } from '@/components/GuardedIconBack/GuardedIconBack';
+import { ScreenHeader } from '@/components/ScreenHeader/ScreenHeader';
 import { useFormLeaveGuard } from '@/hooks/useFormLeaveGuard';
 import styles from '../categories/categories.module.scss';
 import linkStyles from './links.module.scss';
@@ -104,10 +105,10 @@ export function LinkEditForm({ linkId }: Props) {
 
   return (
     <main id="main-content" className={styles.form}>
-      <GuardedLink href={`/link/${linkId}`} isDirty={isDirty} className={styles.navBack}>
-        ← 돌아가기
-      </GuardedLink>
-      <PageHeader title="링크 수정" />
+      <ScreenHeader
+        title="링크 수정"
+        leading={<GuardedIconBack href={`/link/${linkId}`} label="링크 상세로" isDirty={isDirty} />}
+      />
 
       <form className={linkStyles.form} onSubmit={onSubmit}>
         <Input

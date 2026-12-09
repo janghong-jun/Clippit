@@ -57,4 +57,10 @@ export interface LinkRepository {
     sortOrder?: number
   ): Promise<RepositoryResult<Link>>;
   reorder(categoryId: string, orderedIds: string[]): Promise<RepositoryResult<Link[]>>;
+  listRecent(limit?: number): Promise<RepositoryResult<Link[]>>;
+  recentThumbnailsPerCategory(
+    perCategory?: number
+  ): Promise<RepositoryResult<Record<string, string[]>>>;
+  countByUser(): Promise<RepositoryResult<number>>;
+  linkCountsByCategory(): Promise<RepositoryResult<Record<string, number>>>;
 }

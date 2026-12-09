@@ -6,10 +6,16 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
 };
 
-export function Button({ variant = 'primary', className, children, ...rest }: ButtonProps) {
+export function Button({
+  variant = 'primary',
+  className,
+  children,
+  type = 'button',
+  ...rest
+}: ButtonProps) {
   return (
     <button
-      type="button"
+      type={type}
       className={[styles.button, styles[variant], className].filter(Boolean).join(' ')}
       {...rest}
     >

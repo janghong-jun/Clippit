@@ -4,6 +4,7 @@ import type { Link } from '@clippit/types';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import NextLink from 'next/link';
+import { IconGrip } from '@/components/icons/Icons';
 import styles from './links.module.scss';
 
 type Props = {
@@ -33,14 +34,14 @@ export function SortableLinkRow({ link }: Props) {
         {...attributes}
         {...listeners}
       >
-        ⋮⋮
+        <IconGrip width={20} height={20} />
       </button>
       {link.thumbnailUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- 외부 썸네일
         <img className={styles.thumb} src={link.thumbnailUrl} alt="" loading="lazy" />
       ) : (
         <span className={[styles.thumb, styles.thumbPlaceholder].join(' ')} aria-hidden>
-          LIST
+          목록
         </span>
       )}
       <NextLink className={styles.linkTitle} href={`/link/${link.id}`}>

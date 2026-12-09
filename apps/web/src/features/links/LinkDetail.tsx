@@ -1,11 +1,16 @@
 'use client';
 
-import { fetchLinkById, useAppDispatch, useAppSelector } from '@clippit/store';
-import { Button, PageHeader } from '@clippit/ui';
+import { fetchCategoryById, fetchLinkById, useAppDispatch, useAppSelector } from '@clippit/store';
+import { Button } from '@clippit/ui';
 import Link from 'next/link';
-import { useEffect, useMemo } from 'react';
-import styles from '../categories/categories.module.scss';
-import linkStyles from './links.module.scss';
+import { useEffect } from 'react';
+import { AppIconLink } from '@/components/AppIconLink/AppIconLink';
+import { IconEdit, IconExternal, IconTrash } from '@/components/icons/Icons';
+import { ThumbnailMedia } from '@/components/ThumbnailMedia/ThumbnailMedia';
+import { ScreenHeader } from '@/components/ScreenHeader/ScreenHeader';
+import headerStyles from '@/components/ScreenHeader/ScreenHeader.module.scss';
+import page from '@/styles/page.module.scss';
+import styles from './linkDetail.module.scss';
 
 type Props = {
   linkId: string;
@@ -25,55 +30,74 @@ export function LinkDetail({ linkId }: Props) {
     link ? s.categories.items.find(c => c.id === link.categoryId) : undefined
   );
 
-  const backHref = useMemo(() => (link ? `/category/${link.categoryId}` : '/'), [link]);
-
   useEffect(() => {
     if (link) return;
     void dispatch(fetchLinkById(linkId));
   }, [dispatch, link, linkId]);
 
+  useEffect(() => {
+    if (!link || category) return;
+    void dispatch(fetchCategoryById(link.categoryId));
+  }, [category, dispatch, link]);
+
   if (!link) {
     return (
-      <main id="main-content" className={linkStyles.wrap} role="status">
+      <main id="main-content" className={page.page} role="status">
         불러오는 중…
       </main>
     );
   }
 
   return (
-    <main id="main-content" className={linkStyles.wrap}>
-      <Link href={backHref} className={styles.navBack}>
-        ← {category?.name ?? '카테고리'}
-      </Link>
-      <PageHeader
+    <main id="main-content" className={page.page}>
+      <ScreenHeader
         title={link.title}
-        description={link.linkType === 'playlist' ? '재생목록' : '영상'}
+        actions={
+          <>
+            <AppIconLink href={`/link/${linkId}/edit`} label="링크 수정">
+              <IconEdit width={22} height={22} />
+            </AppIconLink>
+            <span className={headerStyles.dangerGap} aria-hidden />
+            <AppIconLink href={`/link/${linkId}/delete`} label="링크 삭제" variant="danger">
+              <IconTrash width={22} height={22} />
+            </AppIconLink>
+          </>
+        }
       />
-      {link.thumbnailUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          className={linkStyles.thumb}
-          src={link.thumbnailUrl}
-          alt=""
-          style={{ width: '100%', height: 'auto', maxHeight: '12rem' }}
-        />
-      ) : null}
-      {link.memo ? <p className={linkStyles.memo}>{link.memo}</p> : null}
-      <a className={linkStyles.external} href={link.url} target="_blank" rel="noopener noreferrer">
-        YouTube에서 열기
-      </a>
-      <div className={styles.detailActions}>
-        <Link href={`/link/${linkId}/edit`}>
-          <Button type="button" variant="secondary">
-            수정
-          </Button>
-        </Link>
-        <Link href={`/link/${linkId}/delete`}>
-          <Button type="button" variant="danger">
-            삭제
-          </Button>
-        </Link>
-      </div>
+
+      <article className={styles.article}>
+        <div className={styles.media}>
+          <ThumbnailMedia
+            src={link.thumbnailUrl}
+            className={styles.thumbFill}
+            placeholderLabel={link.linkType === 'playlist' ? '재생목록' : '영상'}
+          />
+        </div>
+        <div className={styles.body}>
+          {category ? (
+            <Link href={`/category/${category.id}`} className={styles.categoryBadge}>
+              {category.name}
+            </Link>
+          ) : null}
+          <a
+            className={styles.primaryAction}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button type="button">
+              유튜브에서 열기
+              <IconExternal width={18} height={18} aria-hidden />
+            </Button>
+          </a>
+          <section className={styles.memoBlock} aria-labelledby="memo-heading">
+            <h2 id="memo-heading" className={styles.memoTitle}>
+              메모
+            </h2>
+            {link.memo ? <p className={styles.memo}>{link.memo}</p> : null}
+          </section>
+        </div>
+      </article>
     </main>
   );
 }

@@ -13,6 +13,10 @@ export function createSupabaseLinkRepository(client: SupabaseClient): LinkReposi
     delete: remove,
     move,
     reorder,
+    listRecent,
+    recentThumbnailsPerCategory,
+    countByUser,
+    linkCountsByCategory,
   };
 
   async function requireUserId(): Promise<RepositoryResult<string>> {
@@ -211,5 +215,94 @@ export function createSupabaseLinkRepository(client: SupabaseClient): LinkReposi
 
     if (error) return { ok: false, error: mapPostgrestError(error) };
     return listByCategory(categoryId);
+  }
+
+  async function recentThumbnailsPerCategory(
+    perCategory = 4
+  ): Promise<RepositoryResult<Record<string, string[]>>> {
+    const user = await requireUserId();
+    if (!user.ok) return user;
+
+    const { data, error } = await client.rpc('recent_thumbnails_per_category', {
+      p_per_category: perCategory,
+    });
+
+    if (!error) {
+      const byCategory: Record<string, string[]> = {};
+      for (const row of (data ?? []) as { category_id: string; thumbnail_url: string }[]) {
+        const list = byCategory[row.category_id] ?? [];
+        list.push(row.thumbnail_url);
+        byCategory[row.category_id] = list;
+      }
+      return { ok: true, data: byCategory };
+    }
+
+    const { data: rows, error: fallbackError } = await client
+      .from('links')
+      .select('category_id, thumbnail_url, created_at')
+      .eq('user_id', user.data)
+      .order('created_at', { ascending: false })
+      .limit(400);
+
+    if (fallbackError) return { ok: false, error: mapPostgrestError(fallbackError) };
+
+    const byCategory: Record<string, string[]> = {};
+    for (const row of (rows ?? []) as {
+      category_id: string;
+      thumbnail_url: string;
+    }[]) {
+      if (!row.thumbnail_url?.trim()) continue;
+      const list = byCategory[row.category_id] ?? [];
+      if (list.length >= perCategory) continue;
+      list.push(row.thumbnail_url);
+      byCategory[row.category_id] = list;
+    }
+    return { ok: true, data: byCategory };
+  }
+
+  async function listRecent(limit = 12): Promise<RepositoryResult<Link[]>> {
+    const user = await requireUserId();
+    if (!user.ok) return user;
+
+    const { data, error } = await client
+      .from('links')
+      .select('*')
+      .eq('user_id', user.data)
+      .order('created_at', { ascending: false })
+      .limit(limit);
+
+    if (error) return { ok: false, error: mapPostgrestError(error) };
+    return { ok: true, data: (data as LinkRow[]).map(mapLinkRow) };
+  }
+
+  async function countByUser(): Promise<RepositoryResult<number>> {
+    const user = await requireUserId();
+    if (!user.ok) return user;
+
+    const { count, error } = await client
+      .from('links')
+      .select('*', { count: 'exact', head: true })
+      .eq('user_id', user.data);
+
+    if (error) return { ok: false, error: mapPostgrestError(error) };
+    return { ok: true, data: count ?? 0 };
+  }
+
+  async function linkCountsByCategory(): Promise<RepositoryResult<Record<string, number>>> {
+    const user = await requireUserId();
+    if (!user.ok) return user;
+
+    const { data, error } = await client
+      .from('links')
+      .select('category_id')
+      .eq('user_id', user.data);
+
+    if (error) return { ok: false, error: mapPostgrestError(error) };
+
+    const counts: Record<string, number> = {};
+    for (const row of data as { category_id: string }[]) {
+      counts[row.category_id] = (counts[row.category_id] ?? 0) + 1;
+    }
+    return { ok: true, data: counts };
   }
 }

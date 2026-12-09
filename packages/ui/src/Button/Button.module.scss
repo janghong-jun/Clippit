@@ -9,13 +9,17 @@
   font-weight: 600;
   line-height: 1.2;
   border: 1px solid transparent;
-  border-radius: var(--radius-control, 1rem);
+  border-radius: var(--radius-control, 0.8rem);
   cursor: pointer;
 }
 
 .primary {
-  color: var(--ink-text, #fff);
-  background: var(--ink, #101418);
+  color: #fff;
+  background: var(--accent, #dc2626);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover, #b91c1c);
 }
 
 .secondary {

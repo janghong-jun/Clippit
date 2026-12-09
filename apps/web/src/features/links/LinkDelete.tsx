@@ -1,10 +1,13 @@
 'use client';
 
 import { deleteLink, fetchLinkById, useAppDispatch, useAppSelector } from '@clippit/store';
-import { Button, PageHeader } from '@clippit/ui';
-import Link from 'next/link';
+import { Button } from '@clippit/ui';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { AppIconLink } from '@/components/AppIconLink/AppIconLink';
+import { IconBack } from '@/components/icons/Icons';
+import { ThumbnailMedia } from '@/components/ThumbnailMedia/ThumbnailMedia';
+import { ScreenHeader } from '@/components/ScreenHeader/ScreenHeader';
 import styles from '../categories/categories.module.scss';
 import linkStyles from './links.module.scss';
 
@@ -45,12 +48,23 @@ export function LinkDelete({ linkId }: Props) {
 
   return (
     <main id="main-content" className={styles.form}>
-      <Link href={`/link/${linkId}`} className={styles.navBack}>
-        ← 돌아가기
-      </Link>
-      <PageHeader title="링크 삭제" />
+      <ScreenHeader
+        title="링크 삭제"
+        leading={
+          <AppIconLink href={`/link/${linkId}`} label="링크 상세로">
+            <IconBack width={22} height={22} />
+          </AppIconLink>
+        }
+      />
+      {link ? (
+        <ThumbnailMedia
+          src={link.thumbnailUrl}
+          className={linkStyles.previewThumb}
+          placeholderLabel="영상"
+        />
+      ) : null}
       <p className={styles.deleteLead}>
-        <strong>{link?.title ?? '링크'}</strong>를 삭제합니다. 되돌릴 수 없습니다.
+        <strong>{link?.title ?? '이 링크'}</strong>를 삭제합니다. 되돌릴 수 없습니다.
       </p>
       {error ? (
         <p className={linkStyles.error} role="alert">
@@ -66,11 +80,6 @@ export function LinkDelete({ linkId }: Props) {
         >
           {pending ? '삭제 중…' : '삭제'}
         </Button>
-        <Link href={`/link/${linkId}`}>
-          <Button type="button" variant="secondary">
-            취소
-          </Button>
-        </Link>
       </div>
     </main>
   );

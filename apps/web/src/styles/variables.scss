@@ -1,22 +1,87 @@
+/* 타이포·간격 rem 은 html 10px(1rem) 기준. 16px 루트용 0.875rem 등 사용 금지. */
+
 :root {
   color-scheme: light;
 
-  --accent: #e03131;
-  --accent-text: #9b1c1c;
-  --danger: #c92a2a;
+  --accent: #dc2626;
+  --accent-hover: #b91c1c;
+  --accent-muted: rgb(220 38 38 / 12%);
+  --accent-text: #991b1b;
 
-  --ink: #101418;
+  --danger: #dc2626;
+  --success: #16a34a;
+
+  --ink: #0f1419;
   --ink-text: #ffffff;
 
-  --bg-canvas: #f5f6f8;
+  --bg-canvas: #f4f5f7;
   --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eceef2;
 
-  --border-subtle: #e8eaee;
-  --border-medium: #d5d9e0;
-  --text-primary: #101418;
-  --text-secondary: #3f4654;
-  --text-muted: #545d6b;
+  --border-subtle: #e5e7eb;
+  --border-medium: #d1d5db;
+  --border-strong: #9ca3af;
 
-  --radius-control: 1rem;
-  --radius-panel: 1.6rem;
+  --text-primary: #0f1419;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --text-placeholder: #9ca3af;
+
+  --shadow-sm: 0 1px 2px rgb(15 20 25 / 6%);
+  --shadow-md: 0 4px 12px rgb(15 20 25 / 8%);
+
+  --radius-sm: 0.6rem;
+  --radius-control: 0.8rem;
+  --radius-panel: 1.2rem;
+  --radius-lg: 1.6rem;
+
+  /* 8px 배수(1rem = 10px) */
+  --space-1: 0.8rem;
+  --space-2: 1.6rem;
+  --space-3: 2.4rem;
+  --space-4: 3.2rem;
+  --space-5: 4rem;
+  --space-6: 4.8rem;
+
+  --space-page: 2.4rem;
+  --sidebar-width: 24rem;
+  --content-max: 112rem;
+
+  --font-display: 2.4rem;
+  --font-title: 2rem;
+  --font-heading: 1.6rem;
+  --font-body: 1.4rem;
+  --font-caption: 1.2rem;
+
+  --transition-fast: 150ms ease;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --accent: #f87171;
+  --accent-hover: #fca5a5;
+  --accent-muted: rgb(248 113 113 / 14%);
+  --accent-text: #fecaca;
+
+  --ink: #f9fafb;
+  --ink-text: #0f1419;
+
+  --bg-canvas: #0b0d10;
+  --bg-surface: #14181f;
+  --bg-elevated: #1a1f28;
+  --bg-subtle: #1f2530;
+
+  --border-subtle: #2a3140;
+  --border-medium: #3d4656;
+  --border-strong: #6b7280;
+
+  --text-primary: #f3f4f6;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --text-placeholder: #6b7280;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 35%);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 45%);
 }

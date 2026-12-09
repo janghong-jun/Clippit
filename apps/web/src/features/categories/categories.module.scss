@@ -1,10 +1,10 @@
 .wrap {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 2rem;
   max-width: 40rem;
   margin: 0 auto;
-  padding: 1.25rem 1rem 2.5rem;
+  padding: 2rem 1.6rem 4rem;
 }
 
 .toolbar {
@@ -12,13 +12,13 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 1.2rem;
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.8rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -27,24 +27,31 @@
 .row {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border-subtle, #e8e8e8);
-  border-radius: 0.75rem;
-  background: var(--surface, #fff);
+  gap: 0.8rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--bg-elevated);
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.row:hover {
+  border-color: var(--border-medium);
 }
 
 .rowDragging {
-  opacity: 0.85;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+  opacity: 0.92;
+  box-shadow: var(--shadow-md);
 }
 
 .dragHandle {
   flex-shrink: 0;
-  padding: 0.25rem;
+  padding: 0.4rem;
   border: none;
   background: transparent;
-  color: var(--text-muted, #666);
+  color: var(--text-muted);
   cursor: grab;
   touch-action: none;
 }
@@ -55,8 +62,8 @@
 
 .swatch {
   flex-shrink: 0;
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 1.4rem;
+  height: 1.4rem;
   border-radius: 50%;
 }
 
@@ -74,80 +81,109 @@
 
 .error {
   margin: 0;
-  color: var(--danger, #c62828);
-  font-size: 0.875rem;
+  color: var(--danger);
+  font-size: 1.4rem;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  max-width: 28rem;
+  gap: 2rem;
   margin: 0 auto;
-  padding: 1.25rem 1rem 2.5rem;
+  padding: 2rem 1.6rem 4rem;
 }
 
 .colors {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.8rem;
 }
 
 .colorBtn {
-  width: 2rem;
-  height: 2rem;
+  width: 3.2rem;
+  height: 3.2rem;
   border: 2px solid transparent;
   border-radius: 50%;
   cursor: pointer;
 }
 
 .colorBtnSelected {
-  border-color: var(--text, #111);
-  outline: 2px solid var(--text, #111);
+  border-color: var(--text-primary);
+  outline: 2px solid var(--text-primary);
   outline-offset: 2px;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 1.2rem;
 }
 
 .navBack {
   display: inline-block;
-  margin-bottom: 0.5rem;
-  color: var(--link, #1565c0);
-  font-size: 0.875rem;
+  margin-bottom: 0.8rem;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  font-weight: 500;
   text-decoration: none;
 }
 
 .navBack:hover {
+  color: var(--text-primary);
   text-decoration: underline;
 }
 
 .detailMeta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
 }
 
 .detailActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
 }
 
 .deleteLead {
-  margin: 0 0 1rem;
-  color: var(--text-muted, #555);
+  margin: 0 0 1.6rem;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
 .label {
   display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.875rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
   font-weight: 600;
+}
+
+.titleWithDot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.titleDot {
+  flex-shrink: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+.rowMain {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.rowMosaic {
+  flex-shrink: 0;
+  width: 7.2rem;
+  height: 4.2rem;
+  pointer-events: none;
 }

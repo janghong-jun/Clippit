@@ -4,7 +4,17 @@
   align-items: center;
   gap: 1rem;
   padding: 3.2rem 1.6rem;
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-panel);
+  background: var(--bg-subtle);
   text-align: center;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
 }
 
 .title {

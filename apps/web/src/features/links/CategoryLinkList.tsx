@@ -7,7 +7,7 @@ import {
   useAppDispatch,
   useAppSelector,
 } from '@clippit/store';
-import { EmptyState } from '@clippit/ui';
+import { Button, EmptyState, IconButton, Input } from '@clippit/ui';
 import {
   DndContext,
   KeyboardSensor,
@@ -24,9 +24,14 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import Link from 'next/link';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { LinkCard } from '@/components/LinkCard/LinkCard';
+import linkCard from '@/components/LinkCard/LinkCard.module.scss';
+import { IconGrid, IconList, IconPlus } from '@/components/icons/Icons';
 import styles from './links.module.scss';
 import { SortableLinkRow } from './SortableLinkRow';
+
+type ViewMode = 'grid' | 'list';
 
 type Props = {
   categoryId: string;
@@ -39,7 +44,16 @@ export function CategoryLinkList({ categoryId }: Props) {
   const listError = useAppSelector(s => s.links.listError[categoryId]);
   const saving = useAppSelector(s => s.links.saving);
 
-  const ids = useMemo(() => links.map(l => l.id), [links]);
+  const [query, setQuery] = useState('');
+  const [view, setView] = useState<ViewMode>('grid');
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return links;
+    return links.filter(l => l.title.toLowerCase().includes(q) || l.memo.toLowerCase().includes(q));
+  }, [links, query]);
+
+  const ids = useMemo(() => filtered.map(l => l.id), [filtered]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -52,6 +66,7 @@ export function CategoryLinkList({ categoryId }: Props) {
   }, [categoryId, dispatch, listStatus]);
 
   const onDragEnd = (event: DragEndEvent) => {
+    if (view !== 'list') return;
     const { active, over } = event;
     if (!over || active.id === over.id) return;
     const oldIndex = ids.indexOf(String(active.id));
@@ -81,21 +96,69 @@ export function CategoryLinkList({ categoryId }: Props) {
     return (
       <EmptyState
         title="링크가 없습니다"
-        description="유튜브 URL을 추가해 보세요."
-        action={<Link href={`/category/${categoryId}/link/new`}>링크 추가</Link>}
+        icon={<IconPlus width={32} height={32} aria-hidden />}
+        action={
+          <Link href={`/category/${categoryId}/link/new`}>
+            <Button type="button">링크 추가</Button>
+          </Link>
+        }
       />
     );
   }
 
   return (
-    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-      <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-        <ul className={styles.list} aria-busy={saving}>
-          {links.map(link => (
-            <SortableLinkRow key={link.id} link={link} />
+    <>
+      <div className={styles.toolbar}>
+        <div className={styles.search}>
+          <Input
+            name="q"
+            label="제목·메모 검색"
+            hideLabel
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder="제목·메모 검색"
+            autoComplete="off"
+          />
+        </div>
+        <div className={styles.viewToggle} role="group" aria-label="보기 방식">
+          <IconButton
+            label="그리드 보기"
+            aria-pressed={view === 'grid'}
+            className={[styles.viewBtn, view === 'grid' ? styles.viewBtnActive : ''].join(' ')}
+            onClick={() => setView('grid')}
+          >
+            <IconGrid />
+          </IconButton>
+          <IconButton
+            label="리스트 보기"
+            aria-pressed={view === 'list'}
+            className={[styles.viewBtn, view === 'list' ? styles.viewBtnActive : ''].join(' ')}
+            onClick={() => setView('list')}
+          >
+            <IconList />
+          </IconButton>
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
+        <EmptyState title="검색 결과 없음" />
+      ) : view === 'grid' ? (
+        <div className={linkCard.grid}>
+          {filtered.map(link => (
+            <LinkCard key={link.id} link={link} variant="grid" />
           ))}
-        </ul>
-      </SortableContext>
-    </DndContext>
+        </div>
+      ) : (
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+          <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+            <ul className={styles.list} aria-busy={saving}>
+              {filtered.map(link => (
+                <SortableLinkRow key={link.id} link={link} />
+              ))}
+            </ul>
+          </SortableContext>
+        </DndContext>
+      )}
+    </>
   );
 }

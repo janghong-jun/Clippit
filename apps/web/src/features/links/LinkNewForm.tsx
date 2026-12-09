@@ -1,10 +1,19 @@
 'use client';
 
-import { createLink, fetchCategoryById, useAppDispatch, useAppSelector } from '@clippit/store';
-import { Button, Input, PageHeader } from '@clippit/ui';
-import Link from 'next/link';
+import {
+  createLink,
+  fetchCategoryById,
+  fetchDashboardStats,
+  useAppDispatch,
+  useAppSelector,
+} from '@clippit/store';
+import { Button, IconButton, Input } from '@clippit/ui';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useEffect, useState } from 'react';
+import { GuardedIconBack } from '@/components/GuardedIconBack/GuardedIconBack';
+import { IconRefresh } from '@/components/icons/Icons';
+import { ScreenHeader } from '@/components/ScreenHeader/ScreenHeader';
+import { ThumbnailMedia } from '@/components/ThumbnailMedia/ThumbnailMedia';
 import { useFormLeaveGuard } from '@/hooks/useFormLeaveGuard';
 import styles from '../categories/categories.module.scss';
 import linkStyles from './links.module.scss';
@@ -75,6 +84,7 @@ export function LinkNewForm({ categoryId }: Props) {
           memo: memo.trim(),
         })
       ).unwrap();
+      void dispatch(fetchDashboardStats());
       router.replace(`/link/${link.id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : '저장에 실패했습니다.');
@@ -83,55 +93,59 @@ export function LinkNewForm({ categoryId }: Props) {
 
   return (
     <main id="main-content" className={styles.form}>
-      <Link href={`/category/${categoryId}`} className={styles.navBack}>
-        ← {category?.name ?? '카테고리'}
-      </Link>
-      <PageHeader title="링크 추가" description="유튜브 영상·재생목록 URL을 붙여넣으세요." />
+      <ScreenHeader
+        title="링크 추가"
+        leading={
+          <GuardedIconBack
+            href={`/category/${categoryId}`}
+            label={category ? `${category.name}으로 돌아가기` : '카테고리로 돌아가기'}
+            isDirty={isDirty}
+          />
+        }
+      />
 
       <form className={linkStyles.form} onSubmit={onSubmit}>
-        <Input
-          name="url"
-          label="유튜브 URL"
-          value={url}
-          onChange={e => {
-            setUrl(e.target.value);
-            setPreview(null);
-          }}
-          placeholder="https://www.youtube.com/watch?v=..."
-          autoComplete="off"
-          required
-        />
-        <Button
-          type="button"
-          variant="secondary"
-          disabled={previewing || !url.trim()}
-          onClick={() => void onPreview()}
-        >
-          {previewing ? '확인 중…' : '미리보기'}
-        </Button>
+        <div className={linkStyles.urlRow}>
+          <Input
+            name="url"
+            label="유튜브 URL"
+            value={url}
+            onChange={e => {
+              setUrl(e.target.value);
+              setPreview(null);
+            }}
+            placeholder="https://www.youtube.com/watch?v=..."
+            autoComplete="off"
+            required
+          />
+          <IconButton
+            label="미리보기 불러오기"
+            disabled={previewing || !url.trim()}
+            onClick={() => void onPreview()}
+          >
+            <IconRefresh width={20} height={20} />
+          </IconButton>
+        </div>
 
         {preview ? (
           <div className={linkStyles.previewCard}>
-            {preview.thumbnailUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className={linkStyles.thumb} src={preview.thumbnailUrl} alt="" />
-            ) : (
-              <span className={[linkStyles.thumb, linkStyles.thumbPlaceholder].join(' ')}>
-                LIST
-              </span>
-            )}
+            <ThumbnailMedia
+              src={preview.thumbnailUrl}
+              className={linkStyles.thumb}
+              placeholderLabel="미리보기"
+            />
             <div className={linkStyles.previewMeta}>
               <p className={linkStyles.previewTitle}>{preview.title}</p>
-              <p className={linkStyles.memo}>{preview.url}</p>
             </div>
           </div>
         ) : null}
 
         <Input
           name="memo"
-          label="메모 (선택)"
+          label="메모"
           value={memo}
           onChange={e => setMemo(e.target.value)}
+          placeholder="선택"
           maxLength={2000}
         />
 

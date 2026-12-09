@@ -44,18 +44,27 @@ export function LoginClient() {
 
   return (
     <main id="main-content" className={styles.wrap}>
-      <h1 className={styles.title}>Clippit</h1>
-      <p className={styles.lead}>카카오 계정으로 로그인해 즐겨찾기를 동기화하세요.</p>
-      <a className={styles.kakaoLink} href={kakaoStartHref}>
-        <Button type="button" className={styles.kakao}>
-          카카오로 시작하기
-        </Button>
-      </a>
-      {error ? (
-        <p className={styles.error} role="alert">
-          {error}
+      <div className={styles.card}>
+        <span className={styles.mark} aria-hidden>
+          C
+        </span>
+        <h1 className={styles.title}>Clippit</h1>
+        <p className={styles.lead}>
+          유튜브 영상을 스크랩하고, 카테고리별로 깔끔하게 정리하세요.
+          <br />
+          카카오로 로그인하면 기기 간 동기화됩니다.
         </p>
-      ) : null}
+        <a className={styles.kakaoLink} href={kakaoStartHref}>
+          <Button type="button" className={styles.kakao}>
+            카카오로 시작하기
+          </Button>
+        </a>
+        {error ? (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        ) : null}
+      </div>
     </main>
   );
 }

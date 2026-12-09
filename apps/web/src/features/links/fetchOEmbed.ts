@@ -26,7 +26,7 @@ export async function buildLinkPreviewFromUrl(rawUrl: string): Promise<LinkPrevi
       videoId: null,
       playlistId: parsed.playlistId,
       url: parsed.canonicalUrl,
-      title: 'YouTube 재생목록',
+      title: '유튜브 재생목록',
       thumbnailUrl: '',
     };
   }

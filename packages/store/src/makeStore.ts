@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import authReducer from './slices/authSlice';
 import categoriesReducer from './slices/categoriesSlice';
+import dashboardReducer from './slices/dashboardSlice';
 import linksReducer from './slices/linksSlice';
 import type { AppThunkExtra } from './thunkExtra';
 
@@ -10,6 +11,7 @@ export function makeStore(extra: AppThunkExtra) {
       auth: authReducer,
       categories: categoriesReducer,
       links: linksReducer,
+      dashboard: dashboardReducer,
     },
     middleware: getDefaultMiddleware =>
       getDefaultMiddleware({
