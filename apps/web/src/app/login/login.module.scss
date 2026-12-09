@@ -1,0 +1,32 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding-top: 4rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.8rem;
+  font-weight: 800;
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.kakaoLink {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+}
+
+.kakao {
+  width: 100%;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+}

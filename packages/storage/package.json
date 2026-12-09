@@ -1,0 +1,23 @@
+{
+  "name": "@clippit/storage",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@clippit/core": "workspace:*",
+    "@clippit/types": "workspace:*",
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "lint": "echo \"storage: no eslint\""
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5.8.3"
+  }
+}

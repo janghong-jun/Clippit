@@ -1,0 +1,31 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.label {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-secondary, #3f4654);
+}
+
+.input {
+  min-height: 4.4rem;
+  padding: 0 1.2rem;
+  font-size: 1.4rem;
+  color: var(--text-primary, #101418);
+  background: var(--bg-surface, #fff);
+  border: 1px solid var(--border-medium, #d5d9e0);
+  border-radius: var(--radius-control, 1rem);
+}
+
+.invalid {
+  border-color: var(--danger, #c92a2a);
+}
+
+.error {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--danger, #c92a2a);
+}

@@ -1,0 +1,31 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary, #101418);
+}
+
+.description {
+  margin: 0.6rem 0 0;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--text-muted, #545d6b);
+}
+
+.action {
+  flex: none;
+}

@@ -1,0 +1,11 @@
+**/*.md
+
+node_modules
+.next
+next-env.d.ts
+out
+dist
+coverage
+.turbo
+*.log
+pnpm-lock.yaml
