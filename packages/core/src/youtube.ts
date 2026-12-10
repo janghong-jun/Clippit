@@ -31,7 +31,7 @@ export function parseYouTubeInput(raw: string): ParsedYouTube | null {
   if (!isAllowedYouTubeHost(url.hostname)) return null;
 
   let videoId: string | null = null;
-  let playlistId: string | null = url.searchParams.get('list');
+  const playlistId: string | null = url.searchParams.get('list');
 
   if (url.hostname === 'youtu.be') {
     videoId = url.pathname.split('/').filter(Boolean)[0] ?? null;

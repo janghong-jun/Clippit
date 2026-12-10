@@ -10,7 +10,7 @@
   "scripts": {
     "test": "vitest run",
     "type-check": "tsc --noEmit",
-    "lint": "echo \"core: no eslint\""
+    "lint": "node ../../node_modules/eslint/bin/eslint.js ."
   },
   "devDependencies": {
     "@types/node": "^20",

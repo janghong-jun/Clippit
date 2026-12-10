@@ -9,3 +9,5 @@ coverage
 .turbo
 *.log
 pnpm-lock.yaml
+apps/web/.next
+supabase/.temp

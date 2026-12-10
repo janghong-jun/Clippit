@@ -1,5 +1,6 @@
 'use client';
 
+import type { Link } from '@clippit/types';
 import { fetchCategoryById, fetchLinkById, useAppDispatch, useAppSelector } from '@clippit/store';
 import { AppCtaExternalLink } from '@/components/AppCtaFooter/AppCtaFooter';
 import { LoadingOverlay } from '@clippit/ui';
@@ -12,14 +13,70 @@ import { ThumbnailMedia } from '@/components/ThumbnailMedia/ThumbnailMedia';
 import { formatLinkDate } from '@/lib/formatLinkDate';
 import { youtubeEmbedSrc } from '@/lib/youtubeEmbed';
 
+type LinkDetailMediaProps = {
+  link: Link;
+  embedSrc: string | null;
+  embedSrcAutoplay: string | null;
+};
+
+function LinkDetailMedia({ link, embedSrc, embedSrcAutoplay }: LinkDetailMediaProps) {
+  const [playing, setPlaying] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    const frame = iframeRef.current;
+    return () => {
+      if (frame) {
+        frame.src = 'about:blank';
+      }
+    };
+  }, []);
+
+  return (
+    <div className="link-detail__media">
+      {playing && embedSrcAutoplay ? (
+        <iframe
+          ref={iframeRef}
+          className="link-detail__player-frame"
+          src={embedSrcAutoplay}
+          title={link.title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      ) : embedSrc ? (
+        <button
+          type="button"
+          className="link-detail__media-button"
+          onClick={() => setPlaying(true)}
+          aria-label={`${link.title} 재생`}
+        >
+          <ThumbnailMedia
+            src={link.thumbnailUrl}
+            className="link-detail__thumb-fill"
+            placeholderLabel={link.linkType === 'playlist' ? '재생목록' : '영상'}
+          />
+          <span className="link-detail__play-overlay" aria-hidden>
+            <IconPlay width={28} height={28} />
+          </span>
+        </button>
+      ) : (
+        <ThumbnailMedia
+          src={link.thumbnailUrl}
+          className="link-detail__thumb-fill"
+          placeholderLabel={link.linkType === 'playlist' ? '재생목록' : '영상'}
+        />
+      )}
+    </div>
+  );
+}
+
 type Props = {
   linkId: string;
 };
 
 export function LinkDetail({ linkId }: Props) {
   const dispatch = useAppDispatch();
-  const [playing, setPlaying] = useState(false);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const link = useAppSelector(s => {
     for (const bucket of Object.values(s.links.byCategoryId)) {
@@ -48,18 +105,6 @@ export function LinkDetail({ linkId }: Props) {
     if (!link || category) return;
     void dispatch(fetchCategoryById(link.categoryId));
   }, [category, dispatch, link]);
-
-  useEffect(() => {
-    setPlaying(false);
-  }, [linkId]);
-
-  useEffect(() => {
-    return () => {
-      if (iframeRef.current) {
-        iframeRef.current.src = 'about:blank';
-      }
-    };
-  }, []);
 
   if (!link) {
     return <LoadingOverlay fullscreen />;
@@ -103,41 +148,12 @@ export function LinkDetail({ linkId }: Props) {
       }
     >
       <article className="link-detail__article">
-        <div className="link-detail__media">
-          {playing && embedSrcAutoplay ? (
-            <iframe
-              ref={iframeRef}
-              className="link-detail__player-frame"
-              src={embedSrcAutoplay}
-              title={link.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          ) : embedSrc ? (
-            <button
-              type="button"
-              className="link-detail__media-button"
-              onClick={() => setPlaying(true)}
-              aria-label={`${link.title} 재생`}
-            >
-              <ThumbnailMedia
-                src={link.thumbnailUrl}
-                className="link-detail__thumb-fill"
-                placeholderLabel={link.linkType === 'playlist' ? '재생목록' : '영상'}
-              />
-              <span className="link-detail__play-overlay" aria-hidden>
-                <IconPlay width={28} height={28} />
-              </span>
-            </button>
-          ) : (
-            <ThumbnailMedia
-              src={link.thumbnailUrl}
-              className="link-detail__thumb-fill"
-              placeholderLabel={link.linkType === 'playlist' ? '재생목록' : '영상'}
-            />
-          )}
-        </div>
+        <LinkDetailMedia
+          key={link.id}
+          link={link}
+          embedSrc={embedSrc}
+          embedSrcAutoplay={embedSrcAutoplay}
+        />
 
         <div className="link-detail__details">
           <p className="link-detail__meta">

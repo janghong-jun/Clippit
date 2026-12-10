@@ -65,16 +65,8 @@ export function LinkNewForm({ lockedCategoryId }: Props) {
     void dispatch(fetchCategoryById(lockedCategoryId));
   }, [dispatch, lockedCategory, lockedCategoryId]);
 
-  useEffect(() => {
-    if (lockedCategoryId) {
-      setCategoryId(lockedCategoryId);
-      return;
-    }
-    if (categoryId) return;
-    if (categories.length > 0) {
-      setCategoryId(categories[0].id);
-    }
-  }, [categories, categoryId, lockedCategoryId]);
+  const defaultCategoryId = categories[0]?.id ?? '';
+  const resolvedCategoryId = lockedCategoryId ?? (categoryId || defaultCategoryId);
 
   const backHref = lockedCategoryId ? `/category/${lockedCategoryId}` : '/categories';
   const backLabel = lockedCategory
@@ -119,7 +111,7 @@ export function LinkNewForm({ lockedCategoryId }: Props) {
     event.preventDefault();
     setError(null);
 
-    if (!categoryId) {
+    if (!resolvedCategoryId) {
       setError('카테고리를 선택해 주세요.');
       return;
     }
@@ -153,7 +145,7 @@ export function LinkNewForm({ lockedCategoryId }: Props) {
     try {
       const link = await dispatch(
         createLink({
-          categoryId,
+          categoryId: resolvedCategoryId,
           linkType: data.linkType,
           videoId: data.videoId,
           playlistId: data.playlistId,
@@ -186,7 +178,7 @@ export function LinkNewForm({ lockedCategoryId }: Props) {
           id="categoryId"
           name="categoryId"
           label="카테고리"
-          value={categoryId}
+          value={categoryId || defaultCategoryId}
           onChange={e => setCategoryId(e.target.value)}
           required
         >
@@ -302,7 +294,7 @@ export function LinkNewForm({ lockedCategoryId }: Props) {
       loading={busy}
       loadingLabel={busyLabel}
       footer={
-        <AppCtaSubmit disabled={!categoryId} pending={saving}>
+        <AppCtaSubmit disabled={!resolvedCategoryId} pending={saving}>
           저장
         </AppCtaSubmit>
       }

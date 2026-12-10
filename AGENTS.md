@@ -28,7 +28,7 @@
 2. UI에서 Supabase 직접 호출 금지 → `@clippit/storage` repository.
 3. 스타일: CSS Modules 없음 — `apps/web/src/styles`·`packages/ui/src/styles` 글로벌 SCSS, kebab-case 클래스. SCSS 속성 순서: position → layout → box → typography → color → background → border → effects → transform/animation.
 4. 한글 커밋 메시지.
-5. 커밋 전 루트에서 `pnpm format:check` 통과.
+5. 커밋 전 루트에서 `pnpm format:check` · `pnpm lint` 통과.
 
 ## 카카오 로그인
 

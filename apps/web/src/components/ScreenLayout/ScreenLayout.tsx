@@ -5,8 +5,6 @@ import {
   cloneElement,
   isValidElement,
   useId,
-  useLayoutEffect,
-  useState,
   type FormEventHandler,
   type ReactElement,
   type ReactNode,
@@ -42,12 +40,9 @@ export function ScreenLayout({
   loadingLabel = '불러오는 중',
   onSubmit,
 }: ScreenLayoutProps) {
-  const [ctaPortal, setCtaPortal] = useState<HTMLElement | null>(null);
   const formId = useId();
-
-  useLayoutEffect(() => {
-    setCtaPortal(document.getElementById(APP_FIXED_CTA_PORTAL_ID));
-  }, []);
+  const ctaPortal =
+    typeof document !== 'undefined' ? document.getElementById(APP_FIXED_CTA_PORTAL_ID) : null;
 
   const frameClass = 'screen-layout__frame';
   const submitFormId = onSubmit ? formId : undefined;

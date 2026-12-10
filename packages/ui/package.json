@@ -9,7 +9,7 @@
   },
   "scripts": {
     "type-check": "tsc --noEmit",
-    "lint": "echo \"ui: no eslint\""
+    "lint": "node ../../node_modules/eslint/bin/eslint.js ."
   },
   "peerDependencies": {
     "react": "^19.0.0",

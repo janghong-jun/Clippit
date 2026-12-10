@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node scripts/sync-web-env.mjs && pnpm --filter web dev",
     "build": "turbo run build",
-    "lint": "turbo run lint",
+    "lint": "node scripts/lint-monorepo.mjs",
+    "lint:turbo": "turbo run lint",
     "test": "turbo run test",
     "type-check": "turbo run type-check",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,css,scss,yml,yaml}\"",
@@ -16,8 +17,14 @@
     "check:client-secrets": "node scripts/check-client-bundle-secrets.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^16.5.0",
     "prettier": "^3.10.1",
     "turbo": "^2.11.13",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.48.0"
   }
 }
