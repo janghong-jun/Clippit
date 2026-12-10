@@ -1,28 +1,20 @@
-import type { ReactNode } from 'react';
-import styles from './ScreenHeader.module.scss';
+import {
+  PageHeader,
+  type PageHeaderProps,
+  type PageHeaderVariant,
+} from '@/components/PageHeader/PageHeader';
 
-type ScreenHeaderProps = {
-  title: ReactNode;
-  leading?: ReactNode;
-  actions?: ReactNode;
-  subtitle?: ReactNode;
+type ScreenHeaderProps = Omit<PageHeaderProps, 'variant' | 'media' | 'footer'> & {
+  /** @deprecated PageHeader `library` | `toolbar` 사용 권장 */
+  variant?: 'page' | 'stack';
 };
 
-export function ScreenHeader({ title, leading, actions, subtitle }: ScreenHeaderProps) {
-  return (
-    <header className={styles.header}>
-      <div className={styles.main}>
-        {leading ? <div className={styles.leading}>{leading}</div> : null}
-        <div className={styles.titles}>
-          <h1 className={styles.title}>{title}</h1>
-          {subtitle ? <div className={styles.subtitle}>{subtitle}</div> : null}
-        </div>
-      </div>
-      {actions ? (
-        <div className={styles.actions} role="group" aria-label="화면 작업">
-          {actions}
-        </div>
-      ) : null}
-    </header>
-  );
+function mapVariant(variant: ScreenHeaderProps['variant']): PageHeaderVariant | undefined {
+  if (variant === 'page') return 'library';
+  if (variant === 'stack') return 'toolbar';
+  return undefined;
+}
+
+export function ScreenHeader({ variant, ...rest }: ScreenHeaderProps) {
+  return <PageHeader variant={mapVariant(variant)} {...rest} />;
 }

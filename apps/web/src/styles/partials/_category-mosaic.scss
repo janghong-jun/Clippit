@@ -1,0 +1,77 @@
+.category-mosaic {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--bg-subtle);
+}
+
+.category-mosaic--layout-1 {
+  display: block;
+}
+
+.category-mosaic--layout-1 .category-mosaic__tile,
+.category-mosaic--layout-1 .category-mosaic__empty {
+  width: 100%;
+  height: 100%;
+}
+
+.category-mosaic--layout-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.2rem;
+}
+
+.category-mosaic--layout-3 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 0.2rem;
+}
+
+.category-mosaic--layout-3 .category-mosaic__tile:first-child {
+  grid-column: 1 / -1;
+}
+
+.category-mosaic--layout-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 0.2rem;
+}
+
+.category-mosaic--row-density {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.15rem;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.category-mosaic--row-density .category-mosaic__tile {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.category-mosaic--row-density .category-mosaic__tile:only-child {
+  grid-column: 1 / -1;
+}
+
+.category-mosaic--row-density .category-mosaic__empty {
+  grid-column: 1 / -1;
+}
+
+.category-mosaic__tile {
+  min-height: 0;
+}
+
+.category-mosaic__empty {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--mosaic-accent) 35%, var(--bg-subtle)),
+    var(--bg-subtle)
+  );
+}

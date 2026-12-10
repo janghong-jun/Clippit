@@ -1,0 +1,23 @@
+.page-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page-frame__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.page-frame__lead-stat {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-body);
+  font-weight: 500;
+}

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { AuthProvider } from '@/providers/AuthProvider';
 import { StoreProvider } from '@/providers/StoreProvider';
 import { ThemeProvider } from '@/providers/ThemeProvider';
-import './globals.css';
+import './globals.scss';
 
 export const metadata: Metadata = {
   title: 'Clippit — 유튜브 즐겨찾기',

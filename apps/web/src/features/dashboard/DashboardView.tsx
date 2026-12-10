@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  fetchAllLinks,
   fetchCategories,
   fetchDashboardStats,
   useAppDispatch,
@@ -8,141 +9,157 @@ import {
 } from '@clippit/store';
 import { Button, EmptyState } from '@clippit/ui';
 import Link from 'next/link';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CategoryTilePreview } from '@/components/CategoryTilePreview/CategoryTilePreview';
-import { IconFolder, IconLayers, IconPlus } from '@/components/icons/Icons';
+import { LibraryPage } from '@/components/LibraryPage/LibraryPage';
 import { LinkCard } from '@/components/LinkCard/LinkCard';
-import linkCardStyles from '@/components/LinkCard/LinkCard.module.scss';
-import { ThumbnailMedia } from '@/components/ThumbnailMedia/ThumbnailMedia';
-import page from '@/styles/page.module.scss';
-import dash from './dashboard.module.scss';
-
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+import { LoadingHost } from '@/components/LoadingHost/LoadingHost';
+import { IconPlus } from '@/components/icons/Icons';
+import { filterLinksByQuery, flattenLinksByRecent } from '@/lib/flatLinks';
 
 export function DashboardView() {
   const dispatch = useAppDispatch();
   const displayName = useAppSelector(s => s.auth.displayName);
   const categories = useAppSelector(s => s.categories.items);
   const catStatus = useAppSelector(s => s.categories.listStatus);
+  const linksByCategory = useAppSelector(s => s.links.byCategoryId);
+  const linksStatus = useAppSelector(s => s.links.allLinksStatus);
   const { totalLinks, linkCountsByCategory, recentLinks, thumbnailsByCategory, status } =
     useAppSelector(s => s.dashboard);
+  const [query, setQuery] = useState('');
 
-  const quickScrapHref = useMemo(() => {
-    if (categories.length === 0) return '/category/new';
-    return `/category/${categories[0].id}/link/new`;
-  }, [categories]);
-
-  const weekLinks = useMemo(() => {
-    const since = Date.now() - WEEK_MS;
-    return recentLinks.filter(l => new Date(l.createdAt).getTime() >= since).slice(0, 12);
-  }, [recentLinks]);
+  const isBootstrapping =
+    status === 'loading' || catStatus === 'loading' || linksStatus === 'loading';
+  const isLibraryEmpty = !isBootstrapping && categories.length === 0 && recentLinks.length === 0;
 
   useEffect(() => {
     if (catStatus === 'idle') void dispatch(fetchCategories());
     if (status === 'idle') void dispatch(fetchDashboardStats());
+    void dispatch(fetchAllLinks());
   }, [catStatus, dispatch, status]);
 
-  const title = displayName ? `${displayName}님` : '내 라이브러리';
+  const allLinks = useMemo(
+    () => flattenLinksByRecent(categories, linksByCategory),
+    [categories, linksByCategory]
+  );
+  const searchHits = useMemo(() => filterLinksByQuery(allLinks, query), [allLinks, query]);
+
+  const filteredCategories = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return categories;
+    return categories.filter(c => c.name.toLowerCase().includes(q));
+  }, [categories, query]);
+
+  const title = displayName ? `${displayName}님의 라이브러리` : '내 영상 라이브러리';
+  const searching = query.trim().length > 0;
 
   return (
-    <main id="main-content" className={page.page}>
-      <header className={dash.header}>
-        <h1 className={page.heroTitle}>{title}</h1>
-      </header>
-
-      <section className={dash.statsRow} aria-label="요약">
-        <div className={dash.statCompact}>
-          <IconLayers width={22} height={22} aria-hidden />
-          <p className={dash.statCompactValue} aria-label={`전체 스크랩 ${totalLinks}개`}>
-            {status === 'loading' ? '—' : totalLinks}
+    <LibraryPage
+      title={title}
+      lead={
+        !isLibraryEmpty ? (
+          <p className="page-frame__lead-stat" aria-live="polite">
+            영상 {status === 'loading' ? '—' : totalLinks}개 · 컬렉션 {categories.length}개
           </p>
-        </div>
-        <div className={dash.statCompact}>
-          <IconFolder width={22} height={22} aria-hidden />
-          <p className={dash.statCompactValue} aria-label={`카테고리 ${categories.length}개`}>
-            {categories.length}
-          </p>
-        </div>
-        {weekLinks.length > 0 ? (
-          <div className={dash.weekStrip} aria-label="최근 7일 스크랩">
-            {weekLinks.map(link => (
-              <Link key={link.id} href={`/link/${link.id}`} className={dash.weekItem}>
-                <ThumbnailMedia
-                  src={link.thumbnailUrl}
-                  placeholderLabel={link.linkType === 'playlist' ? 'PL' : '—'}
-                  aspectRatio="16 / 9"
-                />
-              </Link>
-            ))}
-          </div>
-        ) : null}
-      </section>
-
-      <section aria-labelledby="recent-heading">
-        <div className={page.sectionHead}>
-          <h2 id="recent-heading" className={page.sectionTitle}>
-            최근 추가
-          </h2>
-        </div>
-        {recentLinks.length === 0 ? (
+        ) : null
+      }
+      search={{ value: query, onChange: setQuery }}
+    >
+      <LoadingHost loading={isBootstrapping} minHeight={false}>
+        {isLibraryEmpty ? (
           <EmptyState
-            title="아직 스크랩이 없습니다"
+            title="나만의 영상 컬렉션을 시작해 보세요"
+            description="춤, 패션, 운동처럼 주제별 컬렉션을 만든 뒤 유튜브 영상을 모아 두세요."
             icon={<IconPlus width={32} height={32} aria-hidden />}
             action={
-              <Link href={quickScrapHref}>
-                <Button type="button">첫 스크랩 추가</Button>
-              </Link>
-            }
-          />
-        ) : (
-          <div className={linkCardStyles.grid}>
-            {recentLinks.slice(0, 8).map(link => (
-              <LinkCard key={link.id} link={link} variant="grid" />
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section aria-labelledby="categories-heading">
-        <div className={page.sectionHead}>
-          <h2 id="categories-heading" className={page.sectionTitle}>
-            카테고리
-          </h2>
-          <Link href="/categories" className={dash.manageLink}>
-            목록 관리
-          </Link>
-        </div>
-        {categories.length === 0 ? (
-          <EmptyState
-            title="카테고리를 만들어 주세요"
-            icon={<IconFolder width={32} height={32} aria-hidden />}
-            action={
               <Link href="/category/new">
-                <Button type="button">카테고리 만들기</Button>
+                <Button type="button" fullWidth>
+                  첫 컬렉션 만들기
+                </Button>
               </Link>
             }
           />
-        ) : (
-          <ul className={dash.categoryGrid}>
-            {categories.map(cat => {
-              const count = linkCountsByCategory[cat.id] ?? 0;
-              const thumbs = thumbnailsByCategory[cat.id] ?? [];
-              return (
-                <li key={cat.id}>
-                  <Link href={`/category/${cat.id}`} className={dash.categoryCardLink}>
-                    <CategoryTilePreview
-                      name={cat.name}
-                      color={cat.color}
-                      thumbnails={thumbs}
-                      count={count}
-                    />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
-    </main>
+        ) : null}
+
+        {searching ? (
+          <section className="library-section" aria-label="검색 결과">
+            <div className="library-section__head">
+              <h2 className="library-section__title">검색 결과</h2>
+              <span className="library-section__count">{searchHits.length}개</span>
+            </div>
+            {searchHits.length === 0 ? (
+              <EmptyState title="검색 결과가 없습니다" />
+            ) : (
+              <ul className="link-masonry">
+                {searchHits.map(link => (
+                  <li key={link.id} className="link-masonry__item">
+                    <LinkCard link={link} category={link.category} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ) : null}
+
+        {!isLibraryEmpty && !searching && recentLinks.length > 0 ? (
+          <section aria-labelledby="recent-heading">
+            <div className="library-section__head">
+              <h2 id="recent-heading" className="library-section__title">
+                최근 추가
+              </h2>
+              <Link className="library-section__more" href="/videos">
+                전체 보기
+              </Link>
+            </div>
+            <ul className="link-masonry link-masonry--home">
+              {recentLinks.slice(0, 12).map(link => {
+                const category = categories.find(c => c.id === link.categoryId);
+                return (
+                  <li key={link.id} className="link-masonry__item">
+                    <LinkCard link={link} category={category} />
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ) : null}
+
+        {!isLibraryEmpty && !searching ? (
+          <section aria-labelledby="collections-heading">
+            <div className="library-section__head">
+              <h2 id="collections-heading" className="library-section__title">
+                내 컬렉션
+              </h2>
+              <Link className="library-section__more" href="/categories">
+                모두 보기
+              </Link>
+            </div>
+            {filteredCategories.length === 0 ? (
+              <EmptyState title="컬렉션이 없습니다" />
+            ) : (
+              <ul className="collection-board-grid collection-board-grid--home">
+                {filteredCategories.map(cat => {
+                  const count =
+                    linkCountsByCategory[cat.id] ?? linksByCategory[cat.id]?.length ?? 0;
+                  const thumbs = thumbnailsByCategory[cat.id] ?? [];
+                  return (
+                    <li key={cat.id}>
+                      <Link href={`/category/${cat.id}`} className="collection-board-grid__link">
+                        <CategoryTilePreview
+                          name={cat.name}
+                          color={cat.color}
+                          thumbnails={thumbs}
+                          count={count}
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        ) : null}
+      </LoadingHost>
+    </LibraryPage>
   );
 }

@@ -1,5 +1,4 @@
 import { PageHeader } from '@clippit/ui';
-import styles from './PlaceholderPage.module.scss';
 
 type PlaceholderPageProps = {
   title: string;
@@ -8,7 +7,7 @@ type PlaceholderPageProps = {
 
 export function PlaceholderPage({ title, description }: PlaceholderPageProps) {
   return (
-    <div className={styles.wrap}>
+    <div className="placeholder-page">
       <PageHeader title={title} description={description ?? '3단계 골격 — 4단계에서 구현 예정'} />
     </div>
   );

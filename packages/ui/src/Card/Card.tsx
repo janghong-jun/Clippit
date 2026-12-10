@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import styles from './Card.module.scss';
 
 type CardProps = {
   children: ReactNode;
@@ -9,6 +8,6 @@ type CardProps = {
 
 export function Card({ children, as: Component = 'div', className }: CardProps) {
   return (
-    <Component className={[styles.card, className].filter(Boolean).join(' ')}>{children}</Component>
+    <Component className={['card', className].filter(Boolean).join(' ')}>{children}</Component>
   );
 }

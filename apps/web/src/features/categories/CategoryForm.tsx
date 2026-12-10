@@ -12,7 +12,8 @@ import {
   useAppDispatch,
   useAppSelector,
 } from '@clippit/store';
-import { Button } from '@clippit/ui';
+import { AppCtaSubmit } from '@/components/AppCtaFooter/AppCtaFooter';
+import { LoadingOverlay } from '@clippit/ui';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { AppIconLink } from '@/components/AppIconLink/AppIconLink';
@@ -22,7 +23,6 @@ import { GuardedIconBack } from '@/components/GuardedIconBack/GuardedIconBack';
 import { IconTrash } from '@/components/icons/Icons';
 import { useFormLeaveGuard } from '@/hooks/useFormLeaveGuard';
 import { CategoryColorField } from './CategoryColorField';
-import formStyles from './categoryForm.module.scss';
 
 const NAME_MAX = 20;
 
@@ -56,7 +56,7 @@ export function CategoryForm({ mode, categoryId }: Props) {
   useFormLeaveGuard(isDirty);
 
   const backHref = mode === 'edit' && categoryId ? `/category/${categoryId}` : '/categories';
-  const backLabel = mode === 'edit' ? '카테고리 상세로' : '카테고리 목록으로';
+  const backLabel = mode === 'edit' ? '컬렉션으로' : '컬렉션 목록으로';
 
   const previewThumbs =
     mode === 'edit' && categoryId ? (thumbnailsByCategory[categoryId] ?? []) : [];
@@ -127,14 +127,10 @@ export function CategoryForm({ mode, categoryId }: Props) {
   };
 
   if (mode === 'edit' && !loaded) {
-    return (
-      <main id="main-content" role="status">
-        불러오는 중…
-      </main>
-    );
+    return <LoadingOverlay fullscreen />;
   }
 
-  const title = mode === 'create' ? '카테고리 추가' : '수정';
+  const title = mode === 'create' ? '컬렉션 만들기' : '컬렉션 수정';
   const nameLength = name.trim().length;
 
   return (
@@ -143,20 +139,18 @@ export function CategoryForm({ mode, categoryId }: Props) {
       leading={<GuardedIconBack href={backHref} label={backLabel} isDirty={isDirty} />}
       headerActions={
         mode === 'edit' && categoryId ? (
-          <AppIconLink
-            href={`/category/${categoryId}/delete`}
-            label="카테고리 삭제"
-            variant="danger"
-          >
+          <AppIconLink href={`/category/${categoryId}/delete`} label="컬렉션 삭제" variant="danger">
             <IconTrash width={22} height={22} />
           </AppIconLink>
         ) : null
       }
       onSubmit={onSubmit}
+      loading={saving}
+      loadingLabel="저장 중"
       footer={
-        <Button type="submit" disabled={!canSave}>
-          {saving ? '저장 중…' : '저장'}
-        </Button>
+        <AppCtaSubmit disabled={!canSave} pending={saving}>
+          저장
+        </AppCtaSubmit>
       }
     >
       <CategoryTilePreview
@@ -166,14 +160,14 @@ export function CategoryForm({ mode, categoryId }: Props) {
         count={previewCount}
       />
 
-      <div className={formStyles.nameField}>
-        <label className={formStyles.nameLabel} htmlFor="category-name">
+      <div className="category-form__name-field">
+        <label className="category-form__name-label" htmlFor="category-name">
           카테고리 이름
         </label>
         <input
           id="category-name"
           name="name"
-          className={formStyles.nameInput}
+          className="category-form__name-input"
           value={name}
           onChange={e => setName(e.target.value)}
           placeholder="카테고리 이름"
@@ -181,7 +175,7 @@ export function CategoryForm({ mode, categoryId }: Props) {
           autoComplete="off"
           aria-invalid={duplicate || (nameLength > 0 && !parsed.ok)}
         />
-        <p className={formStyles.nameMeta} aria-live="polite">
+        <p className="category-form__name-meta" aria-live="polite">
           {nameLength}/{NAME_MAX}
         </p>
       </div>
@@ -189,12 +183,12 @@ export function CategoryForm({ mode, categoryId }: Props) {
       <CategoryColorField value={color} onChange={setColor} />
 
       {duplicate ? (
-        <p className={formStyles.error} role="alert">
+        <p className="category-form__error" role="alert">
           같은 이름의 카테고리가 이미 있습니다.
         </p>
       ) : null}
       {error ? (
-        <p className={formStyles.error} role="alert">
+        <p className="category-form__error" role="alert">
           {error}
         </p>
       ) : null}

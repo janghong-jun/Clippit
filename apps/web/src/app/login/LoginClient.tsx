@@ -5,7 +5,6 @@ import { Button } from '@clippit/ui';
 import { useAppSelector } from '@clippit/store';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
-import styles from './login.module.scss';
 
 const LOGIN_ERRORS: Record<string, string> = {
   auth_state:
@@ -43,24 +42,24 @@ export function LoginClient() {
   const kakaoStartHref = `/api/auth/kakao?returnTo=${encodeURIComponent(returnTo)}`;
 
   return (
-    <main id="main-content" className={styles.wrap}>
-      <div className={styles.card}>
-        <span className={styles.mark} aria-hidden>
+    <main id="main-content" className="login">
+      <div className="login__card">
+        <span className="login__mark" aria-hidden>
           C
         </span>
-        <h1 className={styles.title}>Clippit</h1>
-        <p className={styles.lead}>
+        <h1 className="login__title">Clippit</h1>
+        <p className="login__lead">
           유튜브 영상을 스크랩하고, 카테고리별로 깔끔하게 정리하세요.
           <br />
           카카오로 로그인하면 기기 간 동기화됩니다.
         </p>
-        <a className={styles.kakaoLink} href={kakaoStartHref}>
-          <Button type="button" className={styles.kakao}>
+        <a className="login__kakao-link" href={kakaoStartHref}>
+          <Button type="button" className="login__kakao">
             카카오로 시작하기
           </Button>
         </a>
         {error ? (
-          <p className={styles.error} role="alert">
+          <p className="login__error" role="alert">
             {error}
           </p>
         ) : null}

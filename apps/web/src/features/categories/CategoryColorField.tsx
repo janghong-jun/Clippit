@@ -4,7 +4,6 @@ import { CATEGORY_COLOR_OPTIONS } from '@clippit/core';
 import { type KeyboardEvent, useCallback, useId, useRef } from 'react';
 import { IconCheck } from '@/components/icons/Icons';
 import { contrastTextOnHex } from '@/lib/contrastText';
-import styles from './categoryForm.module.scss';
 
 type Props = {
   value: string;
@@ -37,9 +36,14 @@ export function CategoryColorField({ value, onChange }: Props) {
   }, []);
 
   return (
-    <fieldset className={styles.colorField}>
-      <legend className={styles.fieldLegend}>색상</legend>
-      <div id={groupId} className={styles.colorGrid} role="radiogroup" aria-label="카테고리 색상">
+    <fieldset className="category-form__color-field">
+      <legend className="category-form__field-legend">색상</legend>
+      <div
+        id={groupId}
+        className="category-form__color-grid"
+        role="radiogroup"
+        aria-label="카테고리 색상"
+      >
         {CATEGORY_COLOR_OPTIONS.map((option, index) => {
           const selected = value === option.hex;
           return (
@@ -53,7 +57,10 @@ export function CategoryColorField({ value, onChange }: Props) {
               aria-checked={selected}
               aria-label={option.label}
               tabIndex={index === (selectedIndex >= 0 ? selectedIndex : 0) ? 0 : -1}
-              className={[styles.colorSwatch, selected ? styles.colorSwatchSelected : ''].join(' ')}
+              className={[
+                'category-form__color-swatch',
+                selected ? 'category-form__color-swatch--selected' : '',
+              ].join(' ')}
               style={{ backgroundColor: option.hex }}
               onClick={() => onChange(option.hex)}
               onKeyDown={e => onKeyDown(e, index)}
@@ -62,7 +69,7 @@ export function CategoryColorField({ value, onChange }: Props) {
                 <IconCheck
                   width={18}
                   height={18}
-                  className={styles.colorCheck}
+                  className="category-form__color-check"
                   style={{ color: contrastTextOnHex(option.hex) }}
                 />
               ) : null}

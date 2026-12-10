@@ -23,12 +23,8 @@ export function AppIconLink({
       href={href}
       className={[styles.iconButton, styles[variant], className].filter(Boolean).join(' ')}
       aria-label={label}
-      title={label}
     >
       {children}
-      <span className={styles.tooltip} role="tooltip">
-        {label}
-      </span>
     </Link>
   );
 }

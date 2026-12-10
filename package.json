@@ -12,7 +12,8 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,css,scss,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,css,scss,yml,yaml}\"",
     "smoke:kakao": "node --env-file=.env.local scripts/kakao-oauth-smoke.mjs",
-    "smoke:kakao:signin": "pnpm --filter web exec node scripts/kakao-oauth-signin-smoke.mjs"
+    "smoke:kakao:signin": "pnpm --filter web exec node scripts/kakao-oauth-signin-smoke.mjs",
+    "check:client-secrets": "node scripts/check-client-bundle-secrets.mjs"
   },
   "devDependencies": {
     "prettier": "^3.10.1",

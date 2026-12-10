@@ -1,5 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import styles from './IconButton.module.scss';
+import { iconButtonStyles } from '../class-names';
 
 type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   label: string;
@@ -15,17 +15,15 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     <button
       ref={ref}
       type={type}
-      className={[styles.iconButton, styles[variant], className].filter(Boolean).join(' ')}
+      className={[iconButtonStyles.iconButton, iconButtonStyles[variant], className]
+        .filter(Boolean)
+        .join(' ')}
       aria-label={label}
-      title={label}
       {...rest}
     >
       {children}
-      <span className={styles.tooltip} role="tooltip">
-        {label}
-      </span>
     </button>
   );
 });
 
-export { styles as iconButtonStyles };
+export { iconButtonStyles } from '../class-names';

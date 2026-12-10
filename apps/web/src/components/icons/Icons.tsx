@@ -51,6 +51,22 @@ export function IconBack(props: IconProps) {
   );
 }
 
+export function IconClose(props: IconProps) {
+  return (
+    <svg {...base} stroke="currentColor" strokeWidth="1.75" {...props}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  );
+}
+
+export function IconPlay(props: IconProps) {
+  return (
+    <svg {...base} fill="currentColor" stroke="none" {...props}>
+      <path d="M9 7.2v9.6L17 12 9 7.2Z" />
+    </svg>
+  );
+}
+
 export function IconEdit(props: IconProps) {
   return (
     <svg {...base} stroke="currentColor" strokeWidth="1.75" {...props}>
@@ -69,8 +85,31 @@ export function IconTrash(props: IconProps) {
 
 export function IconGrip(props: IconProps) {
   return (
-    <svg {...base} stroke="currentColor" strokeWidth="1.75" {...props}>
-      <path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01" />
+    <svg {...base} fill="currentColor" {...props}>
+      <circle cx="9" cy="6" r="1.6" />
+      <circle cx="15" cy="6" r="1.6" />
+      <circle cx="9" cy="12" r="1.6" />
+      <circle cx="15" cy="12" r="1.6" />
+      <circle cx="9" cy="18" r="1.6" />
+      <circle cx="15" cy="18" r="1.6" />
+    </svg>
+  );
+}
+
+/** 컬렉션·목록 순서 변경 (헤더 — 드래그 핸들은 IconGrip) */
+export function IconReorder(props: IconProps) {
+  return (
+    <svg
+      {...base}
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M9 8.5 12 5.5 15 8.5" />
+      <path d="M12 8.5v7" />
+      <path d="M9 15.5 12 18.5 15 15.5" />
     </svg>
   );
 }
@@ -87,6 +126,15 @@ export function IconRefresh(props: IconProps) {
   return (
     <svg {...base} stroke="currentColor" strokeWidth="1.75" {...props}>
       <path d="M4 12a8 8 0 0 1 13.7-5.7M20 6v4h-4M20 12a8 8 0 0 1-13.7 5.7M4 18v-4h4" />
+    </svg>
+  );
+}
+
+export function IconSearch(props: IconProps) {
+  return (
+    <svg {...base} stroke="currentColor" strokeWidth="1.75" {...props}>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16.5 16.5 21 21" />
     </svg>
   );
 }

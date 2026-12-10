@@ -18,12 +18,8 @@ export function GuardedIconBack({ href, label, isDirty }: GuardedIconBackProps) 
       isDirty={isDirty}
       className={[styles.iconButton, styles.ghost].join(' ')}
       aria-label={label}
-      title={label}
     >
       <IconBack width={22} height={22} />
-      <span className={styles.tooltip} role="tooltip">
-        {label}
-      </span>
     </GuardedLink>
   );
 }

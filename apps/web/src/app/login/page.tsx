@@ -1,9 +1,10 @@
 import { Suspense } from 'react';
+import { LoadingFallback } from '@/components/LoadingFallback';
 import { LoginClient } from './LoginClient';
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<main role="status">불러오는 중…</main>}>
+    <Suspense fallback={<LoadingFallback />}>
       <LoginClient />
     </Suspense>
   );

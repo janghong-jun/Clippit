@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import styles from './EmptyState.module.scss';
 
 type EmptyStateProps = {
   title: string;
@@ -10,11 +9,10 @@ type EmptyStateProps = {
 
 export function EmptyState({ title, description, icon, action }: EmptyStateProps) {
   return (
-    <div className={styles.root} role="status">
-      {icon ? <div className={styles.icon}>{icon}</div> : null}
-      <h2 className={styles.title}>{title}</h2>
-      {description ? <p className={styles.description}>{description}</p> : null}
-      {action ? <div className={styles.action}>{action}</div> : null}
+    <div className="empty-state" role="status">
+      <h2 className="empty-state__title">{title}</h2>
+      {description ? <p className="empty-state__description">{description}</p> : null}
+      {action ? <div className="empty-state__action">{action}</div> : null}
     </div>
   );
 }

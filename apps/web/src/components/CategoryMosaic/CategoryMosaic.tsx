@@ -2,13 +2,14 @@
 
 import type { CSSProperties } from 'react';
 import { ThumbnailMedia } from '@/components/ThumbnailMedia/ThumbnailMedia';
-import styles from './CategoryMosaic.module.scss';
 
 type CategoryMosaicProps = {
   thumbnails: string[];
   accentColor: string;
   /** 홈 타일 2~4, 목록 행 1~2 */
   maxTiles?: number;
+  /** row: 목록 행용 고정 높이, 썸네일 비율 깨짐 방지 */
+  density?: 'tile' | 'row';
   className?: string;
 };
 
@@ -16,22 +17,25 @@ export function CategoryMosaic({
   thumbnails,
   accentColor,
   maxTiles = 4,
+  density = 'tile',
   className = '',
 }: CategoryMosaicProps) {
   const tiles = thumbnails.slice(0, maxTiles);
+  const isRow = density === 'row';
   const count = Math.max(tiles.length, 1);
-  const layoutClass =
-    count >= 4
-      ? styles.layout4
+  const layoutClass = isRow
+    ? 'category-mosaic--row-density'
+    : count >= 4
+      ? 'category-mosaic--layout-4'
       : count === 3
-        ? styles.layout3
+        ? 'category-mosaic--layout-3'
         : count === 2
-          ? styles.layout2
-          : styles.layout1;
+          ? 'category-mosaic--layout-2'
+          : 'category-mosaic--layout-1';
 
   return (
     <div
-      className={[styles.root, layoutClass, className].filter(Boolean).join(' ')}
+      className={['category-mosaic', layoutClass, className].filter(Boolean).join(' ')}
       style={{ '--mosaic-accent': accentColor } as CSSProperties}
       aria-hidden
     >
@@ -40,12 +44,13 @@ export function CategoryMosaic({
           <ThumbnailMedia
             key={`${src}-${index}`}
             src={src}
-            className={styles.tile}
-            aspectRatio="16 / 9"
+            className="category-mosaic__tile"
+            aspectRatio={isRow ? undefined : '16 / 9'}
+            placeholderLabel="—"
           />
         ))
       ) : (
-        <div className={styles.empty} />
+        <div className="category-mosaic__empty" />
       )}
     </div>
   );

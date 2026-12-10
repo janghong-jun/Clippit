@@ -7,14 +7,13 @@ import {
   useAppDispatch,
   useAppSelector,
 } from '@clippit/store';
-import { Button, Input } from '@clippit/ui';
+import { AppCtaSubmit } from '@/components/AppCtaFooter/AppCtaFooter';
+import { Button, Input, LoadingOverlay, Select } from '@clippit/ui';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useEffect, useState } from 'react';
+import { FormLayout } from '@/components/FormLayout/FormLayout';
 import { GuardedIconBack } from '@/components/GuardedIconBack/GuardedIconBack';
-import { ScreenHeader } from '@/components/ScreenHeader/ScreenHeader';
 import { useFormLeaveGuard } from '@/hooks/useFormLeaveGuard';
-import styles from '../categories/categories.module.scss';
-import linkStyles from './links.module.scss';
 
 type Props = {
   linkId: string;
@@ -36,6 +35,7 @@ export function LinkEditForm({ linkId }: Props) {
   const [title, setTitle] = useState('');
   const [memo, setMemo] = useState('');
   const [categoryId, setCategoryId] = useState('');
+  const [showMemoField, setShowMemoField] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -58,6 +58,7 @@ export function LinkEditForm({ linkId }: Props) {
       setTitle(l.title);
       setMemo(l.memo);
       setCategoryId(l.categoryId);
+      setShowMemoField(Boolean(l.memo.trim()));
       setLoaded(true);
     };
     if (link) {
@@ -96,29 +97,40 @@ export function LinkEditForm({ linkId }: Props) {
   };
 
   if (!loaded) {
-    return (
-      <main id="main-content" className={styles.form} role="status">
-        불러오는 중…
-      </main>
-    );
+    return <LoadingOverlay fullscreen />;
   }
 
   return (
-    <main id="main-content" className={styles.form}>
-      <ScreenHeader
-        title="링크 수정"
-        leading={<GuardedIconBack href={`/link/${linkId}`} label="링크 상세로" isDirty={isDirty} />}
+    <FormLayout
+      title="영상 수정"
+      leading={<GuardedIconBack href={`/link/${linkId}`} label="링크 상세로" isDirty={isDirty} />}
+      onSubmit={onSubmit}
+      loading={saving}
+      loadingLabel="저장 중"
+      footer={<AppCtaSubmit pending={saving}>저장</AppCtaSubmit>}
+    >
+      <Select
+        id="categoryId"
+        name="categoryId"
+        label="카테고리"
+        value={categoryId}
+        onChange={e => setCategoryId(e.target.value)}
+      >
+        {categories.map(c => (
+          <option key={c.id} value={c.id}>
+            {c.name}
+          </option>
+        ))}
+      </Select>
+      <Input
+        name="title"
+        label="제목"
+        value={title}
+        onChange={e => setTitle(e.target.value)}
+        maxLength={200}
+        required
       />
-
-      <form className={linkStyles.form} onSubmit={onSubmit}>
-        <Input
-          name="title"
-          label="제목"
-          value={title}
-          onChange={e => setTitle(e.target.value)}
-          maxLength={200}
-          required
-        />
+      {showMemoField ? (
         <Input
           name="memo"
           label="메모"
@@ -126,32 +138,16 @@ export function LinkEditForm({ linkId }: Props) {
           onChange={e => setMemo(e.target.value)}
           maxLength={2000}
         />
-        <label className={styles.label} htmlFor="categoryId">
-          카테고리
-        </label>
-        <select
-          id="categoryId"
-          className={linkStyles.select}
-          value={categoryId}
-          onChange={e => setCategoryId(e.target.value)}
-        >
-          {categories.map(c => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-        {error ? (
-          <p className={linkStyles.error} role="alert">
-            {error}
-          </p>
-        ) : null}
-        <div className={styles.actions}>
-          <Button type="submit" disabled={saving}>
-            {saving ? '저장 중…' : '저장'}
-          </Button>
-        </div>
-      </form>
-    </main>
+      ) : (
+        <Button type="button" variant="secondary" fullWidth onClick={() => setShowMemoField(true)}>
+          메모 추가
+        </Button>
+      )}
+      {error ? (
+        <p className="links-error" role="alert">
+          {error}
+        </p>
+      ) : null}
+    </FormLayout>
   );
 }

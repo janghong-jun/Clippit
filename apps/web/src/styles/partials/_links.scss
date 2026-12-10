@@ -1,0 +1,125 @@
+.links-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.6rem 4rem;
+}
+
+.links-preview-thumb {
+  width: 100%;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+
+.links-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.links-preview-card .links-preview-thumb {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
+}
+
+.links-preview-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.links-preview-title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.links-preview-notice {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--accent-muted);
+  color: var(--accent-text);
+  font-size: var(--font-caption);
+  line-height: 1.5;
+}
+
+.links-preview-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+}
+
+.links-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.links-url-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.links-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 1.4rem;
+}
+
+.links-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-width: 0;
+  margin-bottom: 1.2rem;
+}
+
+.links-search {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.links-view-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.4rem;
+}
+
+.links-view-btn {
+  width: 4.4rem;
+  height: 4.4rem;
+}
+
+.links-view-btn--active {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.links-memo {
+  margin: 1.2rem 0 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.links-external {
+  display: inline-block;
+  margin-top: 1.2rem;
+  color: var(--accent-text);
+}

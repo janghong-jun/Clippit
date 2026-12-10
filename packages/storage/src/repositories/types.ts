@@ -46,6 +46,7 @@ export type UpdateLinkInput = Partial<
 >;
 
 export interface LinkRepository {
+  listByUser(): Promise<RepositoryResult<Link[]>>;
   listByCategory(categoryId: string): Promise<RepositoryResult<Link[]>>;
   getById(id: string): Promise<RepositoryResult<Link>>;
   create(input: CreateLinkInput): Promise<RepositoryResult<Link>>;

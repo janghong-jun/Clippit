@@ -2,9 +2,8 @@
 
 import { CategoryMosaic } from '@/components/CategoryMosaic/CategoryMosaic';
 import { contrastTextOnHex } from '@/lib/contrastText';
-import styles from './CategoryTilePreview.module.scss';
 
-const PLACEHOLDER_NAME = '카테고리 이름';
+const PLACEHOLDER_NAME = '컬렉션 이름';
 
 type Props = {
   name: string;
@@ -20,18 +19,26 @@ export function CategoryTilePreview({ name, color, thumbnails = [], count = 0 }:
   const nameBarText = contrastTextOnHex(color);
 
   return (
-    <div className={styles.card} aria-hidden>
+    <div className="category-tile" aria-hidden>
       <CategoryMosaic
         thumbnails={thumbnails}
         accentColor={color}
         maxTiles={4}
-        className={styles.mosaic}
+        className="category-tile__mosaic"
       />
-      <div className={styles.nameBar} style={{ backgroundColor: color, color: nameBarText }}>
-        <p className={[styles.name, isPlaceholder ? styles.namePlaceholder : ''].join(' ')}>
+      <div
+        className="category-tile__name-bar"
+        style={{ backgroundColor: color, color: nameBarText }}
+      >
+        <p
+          className={[
+            'category-tile__name',
+            isPlaceholder ? 'category-tile__name--placeholder' : '',
+          ].join(' ')}
+        >
           {displayName}
         </p>
-        <span className={styles.count} style={{ color: nameBarText }}>
+        <span className="category-tile__count" style={{ color: nameBarText }}>
           {count}
         </span>
       </div>

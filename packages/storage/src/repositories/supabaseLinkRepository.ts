@@ -6,6 +6,7 @@ import type { CreateLinkInput, LinkRepository, RepositoryResult, UpdateLinkInput
 
 export function createSupabaseLinkRepository(client: SupabaseClient): LinkRepository {
   return {
+    listByUser,
     listByCategory,
     getById,
     create,
@@ -46,6 +47,20 @@ export function createSupabaseLinkRepository(client: SupabaseClient): LinkReposi
     if (error) return { ok: false, error: mapPostgrestError(error) };
     const current = data as LinkRow | null;
     return { ok: true, data: current ? current.sort_order + 1 : 0 };
+  }
+
+  async function listByUser(): Promise<RepositoryResult<Link[]>> {
+    const user = await requireUserId();
+    if (!user.ok) return user;
+
+    const { data, error } = await client
+      .from('links')
+      .select('*')
+      .eq('user_id', user.data)
+      .order('sort_order', { ascending: true });
+
+    if (error) return { ok: false, error: mapPostgrestError(error) };
+    return { ok: true, data: (data as LinkRow[]).map(mapLinkRow) };
   }
 
   async function listByCategory(categoryId: string): Promise<RepositoryResult<Link[]>> {

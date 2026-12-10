@@ -28,7 +28,7 @@
 
 1. **저장소 정리** — UI·rem·OIDC 이후 변경분 커밋·푸시
 2. **Supabase 프로덕션** — `001_initial_schema.sql` 적용, Auth URL·Kakao 리다이렉트 프로덕션 도메인 반영
-3. **Vercel 배포** — `apps/web` 빌드, `NEXT_PUBLIC_*` + `KAKAO_*` 환경 변수 (` .env.example` 참고)
+3. **Vercel 배포** — `docs/08-vercel-deployment.md`, `NEXT_PUBLIC_*` + `KAKAO_*` (`.env.example`)
 4. **회원 탈퇴 연동**
    - Edge Function `delete-account` 배포·시크릿 설정
    - 라우트 `/settings/delete` (확인 페이지, 모달 아님)

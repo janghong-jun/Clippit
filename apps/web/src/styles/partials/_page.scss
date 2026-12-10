@@ -1,0 +1,116 @@
+.page--loading {
+  position: relative;
+  min-height: 50vh;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.page__hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.page__hero-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4vw, var(--font-display));
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.page__hero-lead {
+  margin: 0.4rem 0 0;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.page__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.page__stat-card {
+  padding: 1.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.page__stat-label {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-caption);
+  font-weight: 500;
+}
+
+.page__stat-value {
+  margin: 0.4rem 0 0;
+  font-weight: 700;
+  font-size: 2.4rem;
+  letter-spacing: -0.02em;
+}
+
+.page__section-head {
+  display: flex;
+  width: 100%;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.page__section-title {
+  margin: 0;
+  font-weight: 650;
+  font-size: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.page__back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: -0.8rem;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.page__back-link:hover {
+  color: var(--text-primary);
+}
+
+.page__error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 1.3rem;
+}
+
+.page__panel {
+  padding: 1.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}

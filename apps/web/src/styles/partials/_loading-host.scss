@@ -1,0 +1,18 @@
+.loading-host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.loading-host--sized {
+  min-height: 24rem;
+}
+
+/** 데스크톱: 스피너를 사이드바 제외 메인 열 중앙에 */
+@media (width >= 900px) {
+  .app-shell__main .loading-overlay--fullscreen {
+    left: var(--sidebar-width);
+  }
+}

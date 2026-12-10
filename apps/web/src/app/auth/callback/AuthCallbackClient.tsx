@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingOverlay } from '@clippit/ui';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
@@ -11,9 +12,5 @@ export function AuthCallbackClient() {
     router.replace('/login?error=auth_callback_failed');
   }, [router]);
 
-  return (
-    <main id="main-content" role="status">
-      로그인 페이지로 이동 중…
-    </main>
-  );
+  return <LoadingOverlay fullscreen label="로그인 페이지로 이동 중" />;
 }

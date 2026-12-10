@@ -1,14 +1,13 @@
 'use client';
 
 import { useAppSelector } from '@clippit/store';
-import { IconButton } from '@clippit/ui';
+import { Button } from '@clippit/ui';
 import { useRouter } from 'next/navigation';
 import { useTheme, type ThemeMode } from '@/providers/ThemeProvider';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import { IconLogOut } from '@/components/icons/Icons';
-import { ScreenHeader } from '@/components/ScreenHeader/ScreenHeader';
-import page from '@/styles/page.module.scss';
-import styles from './settings.module.scss';
+import { PageFrame } from '@/components/PageFrame/PageFrame';
+import { PageHeader } from '@/components/PageHeader/PageHeader';
 
 const THEME_OPTIONS: { value: ThemeMode; label: string }[] = [
   { value: 'light', label: '라이트' },
@@ -29,36 +28,36 @@ export function SettingsView() {
   };
 
   return (
-    <main id="main-content" className={page.page}>
-      <ScreenHeader title="설정" />
+    <PageFrame className="page">
+      <PageHeader variant="library" title="설정" />
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>프로필</h2>
-        <div className={styles.profile}>
+      <section className="settings__section">
+        <h2 className="settings__section-title">프로필</h2>
+        <div className="settings__profile">
           {avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className={styles.avatar} src={avatarUrl} alt="" />
+            <img className="settings__avatar" src={avatarUrl} alt="" />
           ) : (
-            <span className={styles.avatarPlaceholder} aria-hidden>
+            <span className="settings__avatar-placeholder" aria-hidden>
               {displayName?.[0] ?? '?'}
             </span>
           )}
           <div>
-            <p className={styles.profileName}>{displayName ?? '사용자'}</p>
+            <p className="settings__profile-name">{displayName ?? '사용자'}</p>
           </div>
         </div>
       </section>
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>테마</h2>
-        <div className={styles.segment} role="group" aria-label="테마 선택">
+      <section className="settings__section">
+        <h2 className="settings__section-title">테마</h2>
+        <div className="settings__segment" role="group" aria-label="테마 선택">
           {THEME_OPTIONS.map(opt => (
             <button
               key={opt.value}
               type="button"
               className={[
-                styles.segmentBtn,
-                mode === opt.value ? styles.segmentBtnActive : '',
+                'settings__segment-btn',
+                mode === opt.value ? 'settings__segment-btn--active' : '',
               ].join(' ')}
               onClick={() => setMode(opt.value)}
               aria-pressed={mode === opt.value}
@@ -69,15 +68,16 @@ export function SettingsView() {
         </div>
       </section>
 
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>계정</h2>
-        <IconButton label="로그아웃" onClick={() => void onSignOut()}>
-          <IconLogOut width={22} height={22} />
-        </IconButton>
-        <p className={styles.hint}>
+      <section className="settings__section">
+        <h2 className="settings__section-title">계정</h2>
+        <Button type="button" variant="secondary" fullWidth onClick={() => void onSignOut()}>
+          <IconLogOut width={20} height={20} aria-hidden />
+          로그아웃
+        </Button>
+        <p className="settings__hint">
           탈퇴 시 카카오 계정과 모든 카테고리·스크랩 데이터가 삭제됩니다. 탈퇴 기능은 준비 중입니다.
         </p>
       </section>
-    </main>
+    </PageFrame>
   );
 }

@@ -1,15 +1,14 @@
 'use client';
 
 import { deleteLink, fetchLinkById, useAppDispatch, useAppSelector } from '@clippit/store';
-import { Button } from '@clippit/ui';
+import { AppCtaDangerAction } from '@/components/AppCtaFooter/AppCtaFooter';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AppIconLink } from '@/components/AppIconLink/AppIconLink';
+import { ConfirmDeletePanel } from '@/components/ConfirmDeletePanel/ConfirmDeletePanel';
 import { IconBack } from '@/components/icons/Icons';
+import { ScreenLayout } from '@/components/ScreenLayout/ScreenLayout';
 import { ThumbnailMedia } from '@/components/ThumbnailMedia/ThumbnailMedia';
-import { ScreenHeader } from '@/components/ScreenHeader/ScreenHeader';
-import styles from '../categories/categories.module.scss';
-import linkStyles from './links.module.scss';
 
 type Props = {
   linkId: string;
@@ -47,40 +46,42 @@ export function LinkDelete({ linkId }: Props) {
   };
 
   return (
-    <main id="main-content" className={styles.form}>
-      <ScreenHeader
-        title="링크 삭제"
-        leading={
-          <AppIconLink href={`/link/${linkId}`} label="링크 상세로">
-            <IconBack width={22} height={22} />
-          </AppIconLink>
+    <ScreenLayout
+      title="영상 삭제"
+      leading={
+        <AppIconLink href={`/link/${linkId}`} label="영상 상세로">
+          <IconBack width={22} height={22} />
+        </AppIconLink>
+      }
+      loading={pending}
+      loadingLabel="삭제 중"
+      footer={
+        <AppCtaDangerAction disabled={!link} pending={pending} onClick={() => void onDelete()}>
+          삭제
+        </AppCtaDangerAction>
+      }
+    >
+      <ConfirmDeletePanel
+        preview={
+          link ? (
+            <ThumbnailMedia
+              src={link.thumbnailUrl}
+              className="links-preview-thumb"
+              placeholderLabel="영상"
+              aspectRatio="16 / 9"
+            />
+          ) : null
+        }
+        itemTitle={link?.title}
+        lead="이 영상을 삭제합니다. 되돌릴 수 없습니다."
+        error={
+          error ? (
+            <p className="links-error" role="alert">
+              {error}
+            </p>
+          ) : null
         }
       />
-      {link ? (
-        <ThumbnailMedia
-          src={link.thumbnailUrl}
-          className={linkStyles.previewThumb}
-          placeholderLabel="영상"
-        />
-      ) : null}
-      <p className={styles.deleteLead}>
-        <strong>{link?.title ?? '이 링크'}</strong>를 삭제합니다. 되돌릴 수 없습니다.
-      </p>
-      {error ? (
-        <p className={linkStyles.error} role="alert">
-          {error}
-        </p>
-      ) : null}
-      <div className={styles.actions}>
-        <Button
-          type="button"
-          variant="danger"
-          disabled={pending || !link}
-          onClick={() => void onDelete()}
-        >
-          {pending ? '삭제 중…' : '삭제'}
-        </Button>
-      </div>
-    </main>
+    </ScreenLayout>
   );
 }

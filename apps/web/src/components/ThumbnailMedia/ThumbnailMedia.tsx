@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import styles from './ThumbnailMedia.module.scss';
 
 type ThumbnailMediaProps = {
   src: string | null | undefined;
@@ -21,12 +20,19 @@ export function ThumbnailMedia({
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(src) && !failed;
 
+  const ratioStyle = aspectRatio ? ({ aspectRatio } as const) : undefined;
+
   return (
-    <div className={[styles.wrap, className].filter(Boolean).join(' ')} style={{ aspectRatio }}>
+    <div
+      className={['thumbnail', !aspectRatio ? 'thumbnail--fill' : '', className]
+        .filter(Boolean)
+        .join(' ')}
+      style={ratioStyle}
+    >
       {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          className={styles.img}
+          className="thumbnail__img"
           src={src!}
           alt={alt}
           loading="lazy"
@@ -34,7 +40,7 @@ export function ThumbnailMedia({
           onError={() => setFailed(true)}
         />
       ) : (
-        <span className={styles.placeholder} aria-hidden>
+        <span className="thumbnail__placeholder" aria-hidden>
           {placeholderLabel}
         </span>
       )}

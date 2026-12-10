@@ -1,0 +1,120 @@
+.link-detail__category-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.link-detail__category-line:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.link-detail__category-dot {
+  flex-shrink: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+.link-detail__meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-body);
+  font-weight: 500;
+}
+
+.link-detail__article {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 1.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.link-detail__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-panel);
+  background: var(--bg-subtle);
+}
+
+.link-detail__media-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+
+.link-detail__player-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #000;
+}
+
+.link-detail__media-button:hover .link-detail__play-overlay {
+  background: color-mix(in srgb, var(--accent) 88%, #000);
+}
+
+.link-detail__play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 78%, #000);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+  transform: translate(-50%, -50%);
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.link-detail__thumb-fill {
+  width: 100%;
+}
+
+.link-detail__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.link-detail__field-label {
+  margin: 0 0 0.5rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.link-detail__memo-block {
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--bg-elevated);
+}
+
+.link-detail__memo {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-body);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}

@@ -2,15 +2,11 @@
 
 import { useAppSelector } from '@clippit/store';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { LoadingOverlay } from '@clippit/ui';
 import { type ReactNode, useEffect, useSyncExternalStore } from 'react';
-import styles from './AuthGuard.module.scss';
 
 function AuthGuardFallback() {
-  return (
-    <div className={styles.skeleton} role="status" aria-live="polite">
-      불러오는 중…
-    </div>
-  );
+  return <LoadingOverlay fullscreen />;
 }
 
 function useIsClient() {

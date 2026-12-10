@@ -1,48 +1,28 @@
 'use client';
 
-import {
-  fetchLinksByCategory,
-  reorderLinks,
-  setLinkOrderOptimistic,
-  useAppDispatch,
-  useAppSelector,
-} from '@clippit/store';
+import type { Category } from '@clippit/types';
+import { fetchLinksByCategory, useAppDispatch, useAppSelector } from '@clippit/store';
 import { Button, EmptyState, IconButton, Input } from '@clippit/ui';
-import {
-  DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  closestCenter,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from '@dnd-kit/core';
-import {
-  SortableContext,
-  arrayMove,
-  sortableKeyboardCoordinates,
-  verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { LoadingHost } from '@/components/LoadingHost/LoadingHost';
 import { LinkCard } from '@/components/LinkCard/LinkCard';
-import linkCard from '@/components/LinkCard/LinkCard.module.scss';
 import { IconGrid, IconList, IconPlus } from '@/components/icons/Icons';
-import styles from './links.module.scss';
-import { SortableLinkRow } from './SortableLinkRow';
 
 type ViewMode = 'grid' | 'list';
 
 type Props = {
   categoryId: string;
+  category?: Category;
+  /** 컬렉션 상세: 카드에 컬렉션명 중복 표시 안 함 */
+  inCollection?: boolean;
 };
 
-export function CategoryLinkList({ categoryId }: Props) {
+export function CategoryLinkList({ categoryId, category, inCollection = false }: Props) {
   const dispatch = useAppDispatch();
   const links = useAppSelector(s => s.links.byCategoryId[categoryId] ?? []);
   const listStatus = useAppSelector(s => s.links.listStatus[categoryId] ?? 'idle');
   const listError = useAppSelector(s => s.links.listError[categoryId]);
-  const saving = useAppSelector(s => s.links.saving);
 
   const [query, setQuery] = useState('');
   const [view, setView] = useState<ViewMode>('grid');
@@ -53,37 +33,18 @@ export function CategoryLinkList({ categoryId }: Props) {
     return links.filter(l => l.title.toLowerCase().includes(q) || l.memo.toLowerCase().includes(q));
   }, [links, query]);
 
-  const ids = useMemo(() => filtered.map(l => l.id), [filtered]);
-
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
-  );
-
   useEffect(() => {
     if (listStatus !== 'idle') return;
     void dispatch(fetchLinksByCategory(categoryId));
   }, [categoryId, dispatch, listStatus]);
 
-  const onDragEnd = (event: DragEndEvent) => {
-    if (view !== 'list') return;
-    const { active, over } = event;
-    if (!over || active.id === over.id) return;
-    const oldIndex = ids.indexOf(String(active.id));
-    const newIndex = ids.indexOf(String(over.id));
-    if (oldIndex === -1 || newIndex === -1) return;
-    const nextIds = arrayMove(ids, oldIndex, newIndex);
-    dispatch(setLinkOrderOptimistic({ categoryId, orderedIds: nextIds }));
-    void dispatch(reorderLinks({ categoryId, orderedIds: nextIds }));
-  };
-
   if (listStatus === 'loading') {
-    return <p role="status">링크 불러오는 중…</p>;
+    return <LoadingHost loading label="영상 불러오는 중" />;
   }
 
   if (listError) {
     return (
-      <p className={styles.error} role="alert">
+      <p className="links-error" role="alert">
         {listError}{' '}
         <button type="button" onClick={() => void dispatch(fetchLinksByCategory(categoryId))}>
           다시 시도
@@ -95,11 +56,14 @@ export function CategoryLinkList({ categoryId }: Props) {
   if (links.length === 0) {
     return (
       <EmptyState
-        title="링크가 없습니다"
+        title="아직 영상이 없습니다"
+        description="이 컬렉션에 유튜브 링크를 추가해 보세요."
         icon={<IconPlus width={32} height={32} aria-hidden />}
         action={
           <Link href={`/category/${categoryId}/link/new`}>
-            <Button type="button">링크 추가</Button>
+            <Button type="button" fullWidth>
+              영상 추가
+            </Button>
           </Link>
         }
       />
@@ -108,23 +72,25 @@ export function CategoryLinkList({ categoryId }: Props) {
 
   return (
     <>
-      <div className={styles.toolbar}>
-        <div className={styles.search}>
+      <div className="links-toolbar">
+        <div className="links-search">
           <Input
             name="q"
             label="제목·메모 검색"
             hideLabel
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="제목·메모 검색"
+            placeholder="이 컬렉션에서 검색"
             autoComplete="off"
           />
         </div>
-        <div className={styles.viewToggle} role="group" aria-label="보기 방식">
+        <div className="links-view-toggle" role="group" aria-label="보기 방식">
           <IconButton
             label="그리드 보기"
             aria-pressed={view === 'grid'}
-            className={[styles.viewBtn, view === 'grid' ? styles.viewBtnActive : ''].join(' ')}
+            className={['links-view-btn', view === 'grid' ? 'links-view-btn--active' : ''].join(
+              ' '
+            )}
             onClick={() => setView('grid')}
           >
             <IconGrid />
@@ -132,7 +98,9 @@ export function CategoryLinkList({ categoryId }: Props) {
           <IconButton
             label="리스트 보기"
             aria-pressed={view === 'list'}
-            className={[styles.viewBtn, view === 'list' ? styles.viewBtnActive : ''].join(' ')}
+            className={['links-view-btn', view === 'list' ? 'links-view-btn--active' : ''].join(
+              ' '
+            )}
             onClick={() => setView('list')}
           >
             <IconList />
@@ -143,21 +111,31 @@ export function CategoryLinkList({ categoryId }: Props) {
       {filtered.length === 0 ? (
         <EmptyState title="검색 결과 없음" />
       ) : view === 'grid' ? (
-        <div className={linkCard.grid}>
+        <ul className="link-masonry">
           {filtered.map(link => (
-            <LinkCard key={link.id} link={link} variant="grid" />
+            <li key={link.id} className="link-masonry__item">
+              <LinkCard
+                link={link}
+                category={category}
+                variant="grid"
+                hideCollectionInMeta={inCollection}
+              />
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-          <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-            <ul className={styles.list} aria-busy={saving}>
-              {filtered.map(link => (
-                <SortableLinkRow key={link.id} link={link} />
-              ))}
-            </ul>
-          </SortableContext>
-        </DndContext>
+        <ul className="link-card-list">
+          {filtered.map(link => (
+            <li key={link.id} className="link-card-list__item">
+              <LinkCard
+                link={link}
+                category={category}
+                variant="list"
+                hideCollectionInMeta={inCollection}
+              />
+            </li>
+          ))}
+        </ul>
       )}
     </>
   );

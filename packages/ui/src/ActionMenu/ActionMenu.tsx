@@ -3,7 +3,6 @@
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { IconButton } from '../IconButton/IconButton';
-import styles from './ActionMenu.module.scss';
 
 export type ActionMenuEntry = {
   id: string;
@@ -94,7 +93,7 @@ export function ActionMenu({ triggerLabel, items }: ActionMenuProps) {
   if (items.length === 0) return null;
 
   return (
-    <div className={styles.wrap} ref={wrapRef}>
+    <div className="action-menu" ref={wrapRef}>
       <IconButton
         ref={triggerRef}
         label={triggerLabel}
@@ -107,9 +106,12 @@ export function ActionMenu({ triggerLabel, items }: ActionMenuProps) {
         <IconMore />
       </IconButton>
       {open ? (
-        <div id={panelId} className={styles.panel} role="menu" onKeyDown={onMenuKeyDown}>
+        <div id={panelId} className="action-menu__panel" role="menu" onKeyDown={onMenuKeyDown}>
           {items.map(item => {
-            const className = [styles.item, item.variant === 'danger' ? styles.itemDanger : '']
+            const className = [
+              'action-menu__item',
+              item.variant === 'danger' ? 'action-menu__item--danger' : '',
+            ]
               .filter(Boolean)
               .join(' ');
             if (item.href) {

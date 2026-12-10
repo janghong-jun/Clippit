@@ -3,38 +3,63 @@
 :root {
   color-scheme: light;
 
-  --accent: #dc2626;
-  --accent-hover: #b91c1c;
-  --accent-muted: rgb(220 38 38 / 12%);
-  --accent-text: #991b1b;
+  --accent: #e11d48;
+  --accent-hover: #be123c;
+  --accent-muted: rgb(225 29 72 / 11%);
+  --accent-text: #9f1239;
 
-  --danger: #dc2626;
+  --danger: #e11d48;
   --success: #16a34a;
 
   --ink: #0f1419;
   --ink-text: #ffffff;
 
-  --bg-canvas: #f4f5f7;
+  --bg-canvas: #f1f3f8;
   --bg-surface: #ffffff;
   --bg-elevated: #ffffff;
-  --bg-subtle: #eceef2;
+  --bg-subtle: #e3e7ef;
 
-  --border-subtle: #e5e7eb;
-  --border-medium: #d1d5db;
-  --border-strong: #9ca3af;
+  --border-subtle: #dde1e9;
+  --border-medium: #c8ced8;
+  --border-strong: #94a3b8;
 
   --text-primary: #0f1419;
   --text-secondary: #374151;
-  --text-muted: #6b7280;
-  --text-placeholder: #9ca3af;
+  --text-muted: #64748b;
+  --text-placeholder: #94a3b8;
 
-  --shadow-sm: 0 1px 2px rgb(15 20 25 / 6%);
-  --shadow-md: 0 4px 12px rgb(15 20 25 / 8%);
+  --shadow-sm: 0 1px 3px rgb(15 20 25 / 7%);
+  --shadow-md: 0 6px 20px rgb(15 20 25 / 10%);
+  --shadow-lg: 0 16px 40px rgb(15 20 25 / 14%);
+  --shadow-nav: 0 8px 32px rgb(15 20 25 / 16%);
+
+  --bottom-nav-height: 6.4rem;
+  --bottom-nav-margin: 1.2rem;
+  --fab-size: 5.6rem;
+  --shell-inset-bottom-mobile: calc(
+    var(--bottom-nav-height) + var(--bottom-nav-margin) + var(--fab-size) + 2.4rem +
+      env(safe-area-inset-bottom, 0)
+  );
+  --shell-inset-bottom-desktop: calc(3.2rem + env(safe-area-inset-bottom, 0));
+  /** 고정 CTA 바(패딩 + 버튼 min-height) */
+  --app-cta-bar-stack: calc(var(--space-2) * 2 + 4.4rem);
+
+  /** 하단 CTA 라우트(모바일, 탭 숨김): 고정 CTA 높이만 확보 */
+  --shell-inset-bottom-footer-cta-mobile: calc(
+    var(--app-cta-bar-stack) + var(--space-2) + var(--space-1) + env(safe-area-inset-bottom, 0)
+  );
+
+  /** 하단 고정 CTA · FAB · 탭 네비 위 */
+  --screen-cta-bottom: calc(
+    var(--bottom-nav-height) + var(--bottom-nav-margin) + var(--fab-size) + var(--space-2) +
+      env(safe-area-inset-bottom, 0)
+  );
 
   --radius-sm: 0.6rem;
-  --radius-control: 0.8rem;
-  --radius-panel: 1.2rem;
-  --radius-lg: 1.6rem;
+  --radius-control: 0.9rem;
+  --radius-panel: 1.4rem;
+  --radius-lg: 1.8rem;
+  --radius-pill: 2rem;
 
   /* 8px 배수(1rem = 10px) */
   --space-1: 0.8rem;
@@ -45,10 +70,10 @@
   --space-6: 4.8rem;
 
   --space-page: 2.4rem;
-  --sidebar-width: 24rem;
-  --content-max: 112rem;
+  --sidebar-width: 26rem;
+  --content-max: 120rem;
 
-  --font-display: 2.4rem;
+  --font-display: 2.6rem;
   --font-title: 2rem;
   --font-heading: 1.6rem;
   --font-body: 1.4rem;
@@ -60,10 +85,10 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --accent: #f87171;
-  --accent-hover: #fca5a5;
-  --accent-muted: rgb(248 113 113 / 14%);
-  --accent-text: #fecaca;
+  --accent: #fb7185;
+  --accent-hover: #fda4af;
+  --accent-muted: rgb(251 113 133 / 14%);
+  --accent-text: #fecdd3;
 
   --ink: #f9fafb;
   --ink-text: #0f1419;
@@ -82,6 +107,8 @@
   --text-muted: #9ca3af;
   --text-placeholder: #6b7280;
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 35%);
-  --shadow-md: 0 8px 24px rgb(0 0 0 / 45%);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 35%);
+  --shadow-md: 0 10px 28px rgb(0 0 0 / 45%);
+  --shadow-lg: 0 20px 44px rgb(0 0 0 / 55%);
+  --shadow-nav: 0 12px 36px rgb(0 0 0 / 55%);
 }

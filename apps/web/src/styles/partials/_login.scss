@@ -1,0 +1,72 @@
+.login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 2.4rem 1.6rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, var(--accent-muted), transparent), var(--bg-canvas);
+}
+
+.login__card {
+  width: 100%;
+  max-width: 40rem;
+  padding: 3.2rem 2.4rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.login__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  margin-bottom: 1.6rem;
+  border-radius: var(--radius-panel);
+  background: linear-gradient(145deg, var(--accent-hover), var(--accent));
+  color: #fff;
+  font-weight: 800;
+  font-size: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.login__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 2.8rem;
+  letter-spacing: -0.03em;
+}
+
+.login__lead {
+  margin: 1rem 0 2.4rem;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1.55;
+}
+
+.login__kakao-link {
+  display: block;
+  width: 100%;
+}
+
+.login__kakao {
+  width: 100%;
+  background: #fee500 !important;
+  color: #191600 !important;
+}
+
+.login__error {
+  margin: 1.6rem 0 0;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-control);
+  background: var(--accent-muted);
+  color: var(--accent-text);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  text-align: left;
+}

@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import {
   createLink,
   deleteLink,
+  fetchAllLinks,
   fetchLinkById,
   fetchLinksByCategory,
   reorderLinks,
@@ -13,6 +14,8 @@ export type LinksState = {
   byCategoryId: Record<string, Link[]>;
   listStatus: Record<string, 'idle' | 'loading' | 'succeeded' | 'failed'>;
   listError: Record<string, string | null>;
+  allLinksStatus: 'idle' | 'loading' | 'succeeded' | 'failed';
+  allLinksError: string | null;
   saving: boolean;
 };
 
@@ -20,6 +23,8 @@ const initialState: LinksState = {
   byCategoryId: {},
   listStatus: {},
   listError: {},
+  allLinksStatus: 'idle',
+  allLinksError: null,
   saving: false,
 };
 
@@ -50,6 +55,22 @@ const linksSlice = createSlice({
   },
   extraReducers: builder => {
     builder
+      .addCase(fetchAllLinks.pending, state => {
+        state.allLinksStatus = 'loading';
+        state.allLinksError = null;
+      })
+      .addCase(fetchAllLinks.fulfilled, (state, action) => {
+        state.allLinksStatus = 'succeeded';
+        for (const [categoryId, links] of Object.entries(action.payload)) {
+          state.byCategoryId[categoryId] = links;
+          state.listStatus[categoryId] = 'succeeded';
+          state.listError[categoryId] = null;
+        }
+      })
+      .addCase(fetchAllLinks.rejected, (state, action) => {
+        state.allLinksStatus = 'failed';
+        state.allLinksError = action.error.message ?? '링크를 불러오지 못했습니다.';
+      })
       .addCase(fetchLinksByCategory.pending, (state, action) => {
         state.listStatus[action.meta.arg] = 'loading';
         state.listError[action.meta.arg] = null;

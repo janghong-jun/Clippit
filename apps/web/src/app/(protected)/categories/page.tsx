@@ -1,5 +1,5 @@
-import { CategoriesHome } from '@/features/categories/CategoriesHome';
+import { CollectionsView } from '@/features/library/CollectionsView';
 
-export default function CategoriesManagePage() {
-  return <CategoriesHome />;
+export default function CategoriesPage() {
+  return <CollectionsView />;
 }

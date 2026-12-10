@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import styles from './PageHeader.module.scss';
 
 type PageHeaderProps = {
   title: string;
@@ -10,14 +9,14 @@ type PageHeaderProps = {
 
 export function PageHeader({ title, description, action }: PageHeaderProps) {
   return (
-    <header className={styles.header}>
-      <div className={styles.text}>
-        <h1 className={styles.title} tabIndex={-1}>
+    <header className="page-header">
+      <div className="page-header__text">
+        <h1 className="page-header__title" tabIndex={-1}>
           {title}
         </h1>
-        {description ? <p className={styles.description}>{description}</p> : null}
+        {description ? <p className="page-header__description">{description}</p> : null}
       </div>
-      {action ? <div className={styles.action}>{action}</div> : null}
+      {action ? <div className="page-header__action">{action}</div> : null}
     </header>
   );
 }

@@ -4,5 +4,5 @@ type Props = { params: Promise<{ id: string }> };
 
 export default async function LinkNewPage({ params }: Props) {
   const { id } = await params;
-  return <LinkNewForm categoryId={id} />;
+  return <LinkNewForm lockedCategoryId={id} />;
 }

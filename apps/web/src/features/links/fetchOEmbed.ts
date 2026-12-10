@@ -14,6 +14,33 @@ type OEmbedPayload = {
   thumbnail_url?: string;
 };
 
+export function buildLinkDraftFromUrl(rawUrl: string): LinkPreview | null {
+  const parsed = parseYouTubeInput(rawUrl);
+  if (!parsed) return null;
+
+  if (parsed.linkType === 'playlist' && parsed.playlistId) {
+    return {
+      linkType: 'playlist',
+      videoId: null,
+      playlistId: parsed.playlistId,
+      url: parsed.canonicalUrl,
+      title: '',
+      thumbnailUrl: '',
+    };
+  }
+
+  if (!parsed.videoId) return null;
+
+  return {
+    linkType: 'video',
+    videoId: parsed.videoId,
+    playlistId: null,
+    url: parsed.canonicalUrl,
+    title: '',
+    thumbnailUrl: defaultThumbnail(parsed.videoId),
+  };
+}
+
 export async function buildLinkPreviewFromUrl(rawUrl: string): Promise<LinkPreview> {
   const parsed = parseYouTubeInput(rawUrl);
   if (!parsed) {

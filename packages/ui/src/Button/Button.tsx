@@ -1,13 +1,15 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import styles from './Button.module.scss';
+import { buttonStyles } from '../class-names';
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  fullWidth?: boolean;
   children: ReactNode;
 };
 
 export function Button({
   variant = 'primary',
+  fullWidth = false,
   className,
   children,
   type = 'button',
@@ -16,10 +18,19 @@ export function Button({
   return (
     <button
       type={type}
-      className={[styles.button, styles[variant], className].filter(Boolean).join(' ')}
+      className={[
+        buttonStyles.button,
+        buttonStyles[variant],
+        fullWidth ? buttonStyles.fullWidth : '',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       {...rest}
     >
       {children}
     </button>
   );
 }
+
+export { buttonStyles } from '../class-names';

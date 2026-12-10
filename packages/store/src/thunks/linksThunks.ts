@@ -7,6 +7,26 @@ function rejectMessage(result: { ok: false; error: { message: string } }): never
   throw new Error(result.error.message);
 }
 
+export const fetchAllLinks = createAsyncThunk<
+  Record<string, Link[]>,
+  void,
+  { extra: AppThunkExtra }
+>('links/fetchAll', async (_, { extra }) => {
+  const result = await extra.links.listByUser();
+  if (!result.ok) rejectMessage(result);
+
+  const byCategory: Record<string, Link[]> = {};
+  for (const link of result.data) {
+    const bucket = byCategory[link.categoryId] ?? [];
+    bucket.push(link);
+    byCategory[link.categoryId] = bucket;
+  }
+  for (const links of Object.values(byCategory)) {
+    links.sort((a, b) => a.sortOrder - b.sortOrder);
+  }
+  return byCategory;
+});
+
 export const fetchLinksByCategory = createAsyncThunk<
   { categoryId: string; links: Link[] },
   string,
