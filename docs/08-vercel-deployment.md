@@ -8,7 +8,7 @@ Clippit은 pnpm + Turborepo 모노레포이며, 배포 대상 앱은 `apps/web`(
 |------|-----|
 | **Root Directory** | `apps/web` |
 | **Framework Preset** | Next.js |
-| **Node.js** | 20.x 이상 |
+| **Node.js** | 20.x (저장소 `.nvmrc` = `20`) |
 
 모노레포 워크스페이스 패키지(`@clippit/*`)를 링크하려면 **설치·빌드를 저장소 루트에서** 실행해야 합니다.
 
