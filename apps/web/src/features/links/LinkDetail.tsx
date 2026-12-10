@@ -4,7 +4,7 @@ import type { Link } from '@clippit/types';
 import { fetchCategoryById, fetchLinkById, useAppDispatch, useAppSelector } from '@clippit/store';
 import { AppCtaExternalLink } from '@/components/AppCtaFooter/AppCtaFooter';
 import { LoadingOverlay } from '@clippit/ui';
-import Link from 'next/link';
+import NextLink from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AppIconLink } from '@/components/AppIconLink/AppIconLink';
 import { IconBack, IconEdit, IconExternal, IconPlay, IconTrash } from '@/components/icons/Icons';
@@ -111,14 +111,14 @@ export function LinkDetail({ linkId }: Props) {
   }
 
   const categoryEyebrow = category ? (
-    <Link href={`/category/${category.id}`} className="link-detail__category-line">
+    <NextLink href={`/category/${category.id}`} className="link-detail__category-line">
       <span
         className="link-detail__category-dot"
         style={{ backgroundColor: category.color }}
         aria-hidden
       />
       {category.name}
-    </Link>
+    </NextLink>
   ) : null;
 
   return (
