@@ -86,3 +86,40 @@
   color: var(--text-muted);
   font-size: 1.2rem;
 }
+
+.settings__danger-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 4.4rem;
+  margin-top: 1.2rem;
+  padding: 0.4rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--border-subtle));
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: var(--font-body);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.settings__danger-link:hover {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+
+.settings__error {
+  margin: 1rem 0 0;
+  color: var(--danger);
+  font-size: var(--font-body);
+}
+
+.settings-delete__confirm {
+  margin-top: var(--space-2);
+}

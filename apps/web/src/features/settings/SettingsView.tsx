@@ -2,6 +2,7 @@
 
 import { useAppSelector } from '@clippit/store';
 import { Button } from '@clippit/ui';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTheme, type ThemeMode } from '@/providers/ThemeProvider';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
@@ -74,8 +75,11 @@ export function SettingsView() {
           <IconLogOut width={20} height={20} aria-hidden />
           로그아웃
         </Button>
+        <Link href="/settings/delete" className="settings__danger-link">
+          회원 탈퇴
+        </Link>
         <p className="settings__hint">
-          탈퇴 시 카카오 계정과 모든 카테고리·스크랩 데이터가 삭제됩니다. 탈퇴 기능은 준비 중입니다.
+          탈퇴 시 모든 컬렉션·영상 데이터가 삭제됩니다. 되돌릴 수 없습니다.
         </p>
       </section>
     </PageFrame>

@@ -10,6 +10,7 @@ export * from './slices/linksSlice';
 export * from './thunks/categoriesThunks';
 export * from './thunks/linksThunks';
 export * from './thunks/dashboardThunks';
+export * from './thunks/authThunks';
 export type { AppThunkExtra } from './thunkExtra';
 
 export const useAppDispatch = () => useDispatch<AppDispatch>();

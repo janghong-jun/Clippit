@@ -10,7 +10,7 @@
 | **채널명** | DB·oEmbed 채널 저장 없음 | 제목·썸네일(oEmbed)만 |
 | **최근 본 영상** | DB·로컬 기록 없음 | 시청 이력 기능 없음 |
 | **전역 스크랩 목록** | `/links` 같은 전용 라우트 없음 | `/` 대시보드 **최근 추가** + `/category/[id]` |
-| **회원 탈퇴** | 설정에 **안내 문구만** | `supabase/functions/delete-account` 코드는 있으나 미배포·미연동 |
+| **회원 탈퇴** | `/settings/delete` + Edge Function 연동 | 함수 **배포·secrets**는 운영 체크리스트 (`docs/09-account-deletion.md`) |
 
 이 목록은 **미구현 버그가 아니라 스코프 결정**이다. 2차에서 스키마·라우트를 추가할 때 `docs/03-schema-playlist.md` 등과 함께 검토한다.
 

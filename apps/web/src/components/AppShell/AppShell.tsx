@@ -35,6 +35,7 @@ function usesFooterCtaShell(pathname: string): boolean {
   if (pathname === '/category/new') return true;
   if (/^\/link\/[^/]+(\/(edit|delete))?$/.test(pathname)) return true;
   if (/^\/category\/[^/]+\/(edit|delete|link\/new)$/.test(pathname)) return true;
+  if (pathname === '/settings/delete') return true;
   return false;
 }
 
